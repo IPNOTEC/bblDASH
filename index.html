@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>BBL — BHRATHA BIKING LIMITED</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,400;0,500;0,700;1,400&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#FFD440;--g2:#FFA500;--g3:#FFEC80;--amber:#FF8C00;
+  --white:#FFF;--bg:#080806;--bg2:#111108;--panel:#141410;
+  --red:#FF3B3B;--grn:#39FF14;--blu:#00BFFF;--pur:#CC44FF;
+  --c-rider:#39FF14;--c-muscle:#FF3B3B;--c-tech:#00BFFF;
+  --f-d:'Bebas Neue',sans-serif;--f-o:'Orbitron',sans-serif;--f-b:'Barlow Condensed',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;min-height:100dvh}
+body{background:var(--bg);font-family:var(--f-b);overflow:hidden;touch-action:manipulation;color:#fff}
+body::after{content:'';position:fixed;inset:0;z-index:9990;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.02) 3px,rgba(0,0,0,.02) 4px)}
+
+@keyframes pulse-gold{0%,100%{text-shadow:0 0 10px var(--g),0 0 30px rgba(255,212,64,.5)}50%{text-shadow:0 0 25px var(--g),0 0 70px rgba(255,212,64,.8)}}
+@keyframes slide-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes dot-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.6);opacity:.4}}
+@keyframes hud-scan{0%{transform:translateY(-100%)}100%{transform:translateY(900%)}}
+@keyframes boot-in{0%{opacity:0;transform:scale(.8)}60%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes msg-appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes foil-shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes card-deal{0%{opacity:0;transform:translateY(30px) scale(.92)}100%{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes ring-expand{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.8)}}
+@keyframes land-scan{0%{transform:translateY(-100%);opacity:.6}100%{transform:translateY(1200%);opacity:0}}
+@keyframes shimmer-cta{0%{background-position:0%}100%{background-position:200%}}
+@keyframes ghost-blink{0%,100%{opacity:.15}50%{opacity:.5}}
+@keyframes trial-tick{0%,100%{box-shadow:0 0 0 1px rgba(255,140,0,.2)}50%{box-shadow:0 0 8px rgba(255,140,0,.4)}}
+@keyframes venture-glow{0%,100%{box-shadow:0 0 0 1px rgba(255,212,64,.1)}50%{box-shadow:0 0 20px rgba(255,212,64,.12),0 0 0 1px rgba(255,212,64,.3)}}
+@keyframes typing-appear{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes route-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes app-msg-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes modal-in{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+
+.gold-foil{background:linear-gradient(115deg,#8B5E00,#C8860A,#D4AF37,#FFE566,#FFF9C0,#FFE566,#D4AF37,#C8860A,#FFE566,#FFF9C0);background-size:250%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:foil-shimmer 4s ease-in-out infinite}
+.gold-foil-bg{background:linear-gradient(90deg,#8B5E00,#C8860A,#D4AF37,#FFE566,#FFF9C0,#FFE566,#D4AF37,#C8860A,#FFE566);background-size:250%;animation:foil-shimmer 4s ease-in-out infinite}
+
+/* ════ LANDING ════ */
+#landing{position:fixed;inset:0;z-index:1000;background:#050503;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.land-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,212,64,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,212,64,.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
+.land-scan{position:absolute;top:0;left:0;right:0;height:80px;background:linear-gradient(180deg,rgba(255,212,64,.1),transparent);animation:land-scan 3s linear infinite;pointer-events:none}
+.land-corner{position:absolute;width:28px;height:28px;border-color:rgba(255,212,64,.5);border-style:solid}
+.land-corner.tl{top:16px;left:16px;border-width:2px 0 0 2px}.land-corner.tr{top:16px;right:16px;border-width:2px 2px 0 0}
+.land-corner.bl{bottom:90px;left:16px;border-width:0 0 2px 2px}.land-corner.br{bottom:90px;right:16px;border-width:0 2px 2px 0}
+.land-logo{font-family:var(--f-d);font-size:clamp(5.5rem,22vw,9rem);letter-spacing:clamp(10px,4vw,20px);color:var(--g);text-shadow:0 0 40px rgba(255,212,64,.8),0 0 100px rgba(255,212,64,.3);animation:boot-in .9s cubic-bezier(.22,1,.36,1),pulse-gold 2.5s ease-in-out 1s infinite;line-height:.9;text-align:center}
+.land-fullname{font-family:var(--f-o);font-size:clamp(.55rem,1.8vw,.75rem);letter-spacing:clamp(4px,2vw,8px);color:rgba(255,212,64,.55);text-align:center;margin-top:.8rem;margin-bottom:.4rem}
+.land-tagline{font-family:var(--f-d);font-size:clamp(.9rem,3.5vw,1.2rem);letter-spacing:clamp(5px,3vw,12px);color:rgba(255,255,255,.45);text-align:center;margin-bottom:2rem}
+.land-stats{display:flex;gap:1px;background:rgba(255,212,64,.12);margin-bottom:2rem;max-width:380px;width:92%}
+.ls-item{flex:1;background:#060604;padding:12px 10px;text-align:center}
+.ls-val{font-family:var(--f-d);font-size:1.6rem;letter-spacing:3px;color:var(--g);text-shadow:0 0 12px rgba(255,212,64,.4)}
+.ls-label{font-family:var(--f-o);font-size:.38rem;letter-spacing:2px;color:rgba(255,255,255,.3);margin-top:2px}
+.land-trial-badge{background:rgba(255,140,0,.08);border:1px solid rgba(255,140,0,.3);padding:7px 18px;font-family:var(--f-o);font-size:.52rem;letter-spacing:3px;color:var(--amber);text-align:center;margin-bottom:12px;animation:trial-tick 2s ease-in-out infinite}
+.land-cta-primary{width:min(340px,90%);padding:16px;border:none;cursor:pointer;font-family:var(--f-d);font-size:1.4rem;letter-spacing:6px;color:#050500;margin-bottom:10px;position:relative;overflow:hidden}
+.land-cta-sec{background:transparent;border:1px solid rgba(255,212,64,.25);color:rgba(255,212,64,.6);padding:12px 24px;font-family:var(--f-o);font-size:.6rem;letter-spacing:4px;cursor:pointer;width:min(340px,90%);transition:all .2s}
+.land-disclaimer{font-family:var(--f-o);font-size:.42rem;letter-spacing:2px;color:rgba(255,255,255,.2);margin-top:1rem;text-align:center}
+
+/* ════ BOOT ════ */
+#bootScreen{position:fixed;inset:0;z-index:999;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center}
+.boot-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,212,64,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,212,64,.04) 1px,transparent 1px);background-size:50px 50px}
+.boot-hud-scan{position:absolute;top:0;left:0;right:0;height:60px;background:linear-gradient(180deg,rgba(255,212,64,.1),transparent);animation:hud-scan 2.5s linear infinite;pointer-events:none}
+.boot-logo{font-family:var(--f-d);font-size:clamp(5rem,20vw,8rem);letter-spacing:14px;color:var(--g);text-shadow:0 0 30px rgba(255,212,64,.8),0 0 80px rgba(255,212,64,.4);animation:boot-in .8s cubic-bezier(.22,1,.36,1) both,pulse-gold 2s ease-in-out .8s infinite}
+.boot-sub{font-family:var(--f-o);font-size:clamp(.5rem,1.8vw,.7rem);letter-spacing:5px;color:rgba(255,212,64,.5);margin-top:.5rem;margin-bottom:2.5rem}
+.boot-bar-wrap{width:min(280px,75%);height:3px;background:rgba(255,212,64,.1);border-radius:2px;overflow:hidden}
+.boot-bar-fill{height:100%;width:0%;transition:width .4s ease;background:linear-gradient(90deg,var(--amber),var(--g),var(--g3));box-shadow:0 0 10px rgba(255,212,64,.7)}
+.boot-status{font-family:var(--f-o);font-size:.58rem;letter-spacing:3px;color:rgba(255,255,255,.3);margin-top:.9rem}
+
+/* ════ SHELL ════ */
+#shell{width:100vw;height:100vh;height:100dvh;display:none;flex-direction:column;overflow:hidden}
+#statusBar{display:flex;justify-content:space-between;align-items:center;padding:6px 14px;padding-top:calc(6px + env(safe-area-inset-top,0px));background:#040402;border-bottom:1px solid rgba(255,212,64,.2);flex-shrink:0;z-index:10}
+.sb-brand{font-family:var(--f-d);font-size:1.1rem;letter-spacing:5px;color:var(--g);text-shadow:0 0 12px rgba(255,212,64,.6)}
+.sb-left{display:flex;align-items:center;gap:8px}
+.sb-dot{width:7px;height:7px;border-radius:50%}
+.sb-green{background:var(--grn);box-shadow:0 0 6px var(--grn);animation:dot-pulse 2s ease-in-out infinite}
+.sb-right{display:flex;align-items:center;gap:10px}
+.sb-time{font-family:var(--f-o);font-size:.65rem;color:var(--g);letter-spacing:2px}
+.sb-sig{font-family:var(--f-o);font-size:.5rem;color:rgba(255,212,64,.5);letter-spacing:1px}
+#screen{flex:1;min-height:0;position:relative;overflow:hidden}
+#bottomNav{display:flex;background:#050503;border-top:2px solid rgba(255,212,64,.2);flex-shrink:0;z-index:100;padding-bottom:env(safe-area-inset-bottom,0px)}
+.bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 2px 10px;background:transparent;border:none;border-right:1px solid rgba(255,212,64,.06);cursor:pointer;gap:3px;transition:all .2s;position:relative}
+.bnav-btn:last-child{border-right:none}
+.bnav-btn.active{background:rgba(255,212,64,.05)}
+.bnav-btn.active::before{content:'';position:absolute;top:0;left:15%;right:15%;height:2px;background:var(--g);box-shadow:0 0 8px var(--g)}
+.bnav-icon{font-size:1.1rem;transition:transform .2s}
+.bnav-btn.active .bnav-icon{transform:scale(1.1)}
+.bnav-label{font-family:var(--f-d);font-size:.52rem;letter-spacing:1.5px;color:rgba(255,255,255,.28);transition:color .2s}
+.bnav-btn.active .bnav-label{color:var(--g);text-shadow:0 0 8px rgba(255,212,64,.4)}
+
+/* ════ VIEW PANELS ════ */
+.view-panel{position:absolute;inset:0;display:none;flex-direction:column;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.view-panel.active{display:flex;animation:slide-up .3s ease}
+.view-panel::-webkit-scrollbar{width:2px}
+.view-panel::-webkit-scrollbar-thumb{background:rgba(255,212,64,.25)}
+.panel-hdr{padding:14px 16px;border-bottom:1px solid rgba(255,212,64,.12);background:linear-gradient(180deg,#0D0D08,var(--bg));flex-shrink:0}
+.panel-title-sm{font-family:var(--f-o);font-size:.55rem;letter-spacing:5px;color:rgba(255,212,64,.5);margin-bottom:4px}
+.panel-title{font-family:var(--f-d);font-size:2.2rem;letter-spacing:5px;color:var(--white);line-height:1}
+.panel-title span{color:var(--g);text-shadow:0 0 12px rgba(255,212,64,.5)}
+
+/* ════ HOME DASH ════ */
+#homePanel{background:#060604;display:none;flex-direction:column}
+#homePanel.active{display:flex}
+.dash-topbar{background:#040402;border-bottom:1px solid rgba(255,212,64,.2);display:flex;align-items:stretch;flex-shrink:0}
+.dash-tab{padding:10px 12px;font-family:var(--f-o);font-size:.45rem;letter-spacing:2px;border-right:1px solid rgba(255,212,64,.08);color:rgba(255,212,64,.35);flex-shrink:0;cursor:pointer;white-space:nowrap}
+.dash-tab.act{color:var(--g);border-bottom:2px solid var(--g);background:rgba(255,212,64,.05)}
+.dash-tab-right{margin-left:auto;display:flex;align-items:center;gap:10px;padding:0 12px}
+.dt-live{display:flex;align-items:center;gap:5px;font-family:var(--f-o);font-size:.42rem;letter-spacing:2px;color:rgba(255,212,64,.5)}
+.dt-live-dot{width:5px;height:5px;border-radius:50%;background:var(--grn);animation:dot-pulse 1.5s infinite}
+.dt-time{font-family:var(--f-o);font-size:.55rem;color:var(--g);letter-spacing:2px}
+.dash-grid{display:grid;grid-template-columns:155px 1fr 165px;flex:1;min-height:0;overflow:hidden}
+.dcol{border-right:1px solid rgba(255,212,64,.1);display:flex;flex-direction:column;overflow:hidden;background:#070705}
+.dcol:last-child{border-right:none}
+.dcol-hdr{padding:7px 10px;border-bottom:1px solid rgba(255,212,64,.1);background:rgba(255,212,64,.03);flex-shrink:0;display:flex;align-items:center;justify-content:space-between}
+.dch-tag{font-family:var(--f-o);font-size:.4rem;letter-spacing:3px;color:rgba(255,212,64,.45)}
+.dch-title{font-family:var(--f-d);font-size:.95rem;letter-spacing:3px;color:var(--g);line-height:1}
+
+/* MAPS OFF BUTTON */
+.maps-off-btn{font-family:var(--f-o);font-size:.36rem;letter-spacing:2px;padding:3px 7px;border:1px solid rgba(255,212,64,.25);background:transparent;color:rgba(255,212,64,.5);cursor:pointer;transition:all .2s;white-space:nowrap}
+.maps-off-btn.ghost-active{border-color:rgba(255,59,59,.4);color:var(--red);background:rgba(255,59,59,.06);animation:ghost-blink 2s ease-in-out infinite}
+.ghost-label{display:none;font-family:var(--f-o);font-size:.38rem;letter-spacing:2px;color:var(--red);animation:ghost-blink 1.5s ease-in-out infinite}
+.ghost-label.show{display:block}
+
+.pack-list{overflow-y:auto;flex:1}
+.pack-list::-webkit-scrollbar{width:1px}
+.mi{padding:7px 10px;border-bottom:1px solid rgba(255,212,64,.06);display:flex;align-items:center;gap:7px;cursor:pointer;transition:background .15s}
+.mi:hover{background:rgba(255,212,64,.04)}
+.mi-av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--f-d);font-size:.58rem;flex-shrink:0}
+.mi-av.ch{background:rgba(255,212,64,.12);border:1.5px solid var(--g);color:var(--g)}
+.mi-av.rider{background:rgba(57,255,20,.1);border:1.5px solid var(--c-rider);color:var(--c-rider)}
+.mi-av.muscle{background:rgba(255,59,59,.1);border:1.5px solid var(--c-muscle);color:var(--c-muscle)}
+.mi-av.tech{background:rgba(0,191,255,.1);border:1.5px solid var(--c-tech);color:var(--c-tech)}
+.mi-info{flex:1;min-width:0}
+.mi-name{font-family:var(--f-b);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.mi-sub{font-family:var(--f-o);font-size:.34rem;letter-spacing:1px;color:rgba(255,255,255,.3)}
+.mi-status{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.mi-status.on{background:var(--grn);box-shadow:0 0 4px var(--grn)}
+.mi-status.off{background:rgba(255,255,255,.18)}
+.mi-status.ghost{background:var(--red);opacity:.4;animation:ghost-blink 1.5s infinite}
+
+/* COMMUNICATOR */
+.comm-body{flex:1;padding:8px;display:flex;flex-direction:column;gap:5px;overflow-y:auto;overflow-x:hidden}
+.comm-body::-webkit-scrollbar{width:1px}
+.cm{display:flex;gap:6px;align-items:flex-start;animation:msg-appear .4s ease}
+.cm.out{flex-direction:row-reverse}
+.cm-av{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--f-d);font-size:.42rem;flex-shrink:0;margin-top:1px}
+.cm-av.rider{background:rgba(57,255,20,.1);border:.8px solid var(--c-rider);color:var(--c-rider)}
+.cm-av.muscle{background:rgba(255,59,59,.1);border:.8px solid var(--c-muscle);color:var(--c-muscle)}
+.cm-av.tech{background:rgba(0,191,255,.1);border:.8px solid var(--c-tech);color:var(--c-tech)}
+.cm-av.ch{background:rgba(255,212,64,.12);border:.8px solid var(--g);color:var(--g)}
+.cm-bub{padding:5px 8px;flex:1;max-width:90%}
+.cm-bub.rider{border-left:2px solid var(--c-rider);background:rgba(57,255,20,.04)}
+.cm-bub.muscle{border-left:2px solid var(--c-muscle);background:rgba(255,59,59,.04)}
+.cm-bub.tech{border-left:2px solid var(--c-tech);background:rgba(0,191,255,.04)}
+.cm-bub.ch{border-left:2px solid var(--g);background:rgba(255,212,64,.04)}
+.cm-bub.me{border-left:none;border-right:2px solid rgba(255,212,64,.4);background:rgba(255,212,64,.04);margin-left:auto}
+.cm-who{font-family:var(--f-o);font-size:.36rem;letter-spacing:1px;margin-bottom:2px}
+.cm-who.rider{color:var(--c-rider)}.cm-who.muscle{color:var(--c-muscle)}.cm-who.tech{color:var(--c-tech)}.cm-who.ch{color:var(--g)}.cm-who.me{color:rgba(255,212,64,.6);text-align:right}
+.cm-text{font-family:var(--f-b);font-size:.8rem;line-height:1.4}
+.cm-text.rider{color:rgba(130,255,100,.9)}.cm-text.muscle{color:rgba(255,120,120,.9)}.cm-text.tech{color:rgba(120,220,255,.9)}.cm-text.ch{color:rgba(255,230,100,.9)}.cm-text.me{color:rgba(255,255,255,.7);text-align:right}
+.typing-indicator{display:flex;gap:4px;align-items:center;padding:4px 8px}
+.typing-dot{width:5px;height:5px;border-radius:50%;background:var(--g);animation:dot-pulse 1.2s ease-in-out infinite}
+.typing-dot:nth-child(2){animation-delay:.2s}.typing-dot:nth-child(3){animation-delay:.4s}
+.comm-input-row{padding:6px 8px;border-top:1px solid rgba(255,212,64,.1);display:flex;gap:5px;flex-shrink:0}
+.ci-box{flex:1;background:rgba(255,212,64,.03);border:1px solid rgba(255,212,64,.1);padding:6px 10px;font-family:var(--f-b);font-size:.8rem;color:rgba(255,255,255,.3);letter-spacing:.5px}
+.ci-send{font-family:var(--f-d);font-size:.6rem;letter-spacing:2px;background:rgba(255,212,64,.1);border:1px solid rgba(255,212,64,.2);padding:6px 8px;color:var(--g);cursor:pointer;white-space:nowrap}
+
+/* RIGHT STATS */
+.stat-row{padding:8px 10px;border-bottom:1px solid rgba(255,212,64,.07)}
+.sr-lbl{font-family:var(--f-o);font-size:.38rem;letter-spacing:2px;color:rgba(255,212,64,.45);margin-bottom:3px}
+.sr-val{font-family:var(--f-d);font-size:1.25rem;letter-spacing:3px;color:var(--g)}
+.sr-sub{font-family:var(--f-o);font-size:.35rem;color:rgba(255,255,255,.25);margin-top:1px}
+.persona-bar-wrap{padding:7px 10px;border-bottom:1px solid rgba(255,212,64,.07)}
+.pb-lbl{font-family:var(--f-o);font-size:.36rem;letter-spacing:2px;color:rgba(255,255,255,.3);margin-bottom:4px}
+.pb-track{height:5px;background:rgba(255,255,255,.06);display:flex;gap:1px;margin-bottom:4px;overflow:hidden}
+.pt-seg{height:100%}
+.pb-legend{display:flex;gap:6px;flex-wrap:wrap}
+.pb-leg{font-family:var(--f-o);font-size:.34rem;letter-spacing:1px}
+.minimap-wrap{margin:6px 8px;background:#060604;border:1px solid rgba(255,212,64,.15);position:relative;overflow:hidden;height:110px;flex-shrink:0}
+.mm-hdr{position:absolute;top:5px;left:7px;right:7px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.mm-lbl{font-family:var(--f-d);font-size:.75rem;letter-spacing:3px;color:var(--g);opacity:.8}
+.mm-status{font-family:var(--f-o);font-size:.32rem;letter-spacing:2px;color:rgba(255,212,64,.5)}
+
+/* TRIAL BANNER */
+.trial-banner{background:rgba(255,140,0,.07);border-top:1px solid rgba(255,140,0,.3);padding:7px 14px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;animation:trial-tick 2s ease-in-out infinite}
+.tb-left{display:flex;flex-direction:column}
+.tb-title{font-family:var(--f-d);font-size:.9rem;letter-spacing:3px;color:var(--amber)}
+.tb-sub{font-family:var(--f-o);font-size:.38rem;letter-spacing:2px;color:rgba(255,255,255,.3);margin-top:1px}
+.tb-cta{font-family:var(--f-d);font-size:.85rem;letter-spacing:3px;padding:7px 14px;border:none;cursor:pointer;color:#050500;white-space:nowrap;background:linear-gradient(90deg,#8B5E00,#D4AF37,#FFE566,#D4AF37,#8B5E00);background-size:200%;animation:shimmer-cta 2s linear infinite}
+
+/* ════ PACK PANEL ════ */
+.members-list{padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.member-row{background:var(--bg2);border:1px solid rgba(255,212,64,.08);padding:12px 14px;cursor:pointer;position:relative;overflow:hidden;transition:all .2s}
+.member-row.rider{border-left:3px solid var(--c-rider)}.member-row.muscle{border-left:3px solid var(--c-muscle)}.member-row.tech{border-left:3px solid var(--c-tech)}.member-row.chairman{border-left:3px solid var(--g);background:rgba(255,212,64,.04)}
+.mr-top{display:flex;gap:10px;align-items:center}
+.m-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--f-d);font-size:.9rem;flex-shrink:0;transition:box-shadow .3s}
+.m-avatar.rider{background:rgba(57,255,20,.08);border:2px solid var(--c-rider);color:var(--c-rider)}
+.m-avatar.muscle{background:rgba(255,59,59,.08);border:2px solid var(--c-muscle);color:var(--c-muscle)}
+.m-avatar.tech{background:rgba(0,191,255,.08);border:2px solid var(--c-tech);color:var(--c-tech)}
+.m-avatar.chairman{background:rgba(255,212,64,.12);border:2px solid var(--g);color:var(--g);box-shadow:0 0 10px rgba(255,212,64,.3)}
+.m-badge{font-family:var(--f-o);font-size:.42rem;letter-spacing:2px;padding:2px 6px;border:1px solid}
+.m-badge.rider{color:var(--c-rider);border-color:rgba(57,255,20,.25);background:rgba(57,255,20,.05)}
+.m-badge.muscle{color:var(--c-muscle);border-color:rgba(255,59,59,.25);background:rgba(255,59,59,.05)}
+.m-badge.tech{color:var(--c-tech);border-color:rgba(0,191,255,.25);background:rgba(0,191,255,.05)}
+.m-badge.chairman{color:var(--g);border-color:rgba(255,212,64,.3);background:rgba(255,212,64,.07)}
+.m-name{font-family:var(--f-d);font-size:1.15rem;letter-spacing:3px;color:#fff}
+.m-bike{font-family:var(--f-b);font-size:.82rem;color:rgba(255,255,255,.4)}
+.m-city{font-family:var(--f-o);font-size:.4rem;letter-spacing:2px;background:rgba(255,212,64,.06);border:1px solid rgba(255,212,64,.15);padding:3px 7px;color:rgba(255,212,64,.6);align-self:center;flex-shrink:0}
+.m-chevron{font-family:var(--f-d);font-size:1.2rem;color:rgba(255,212,64,.3);flex-shrink:0;transition:transform .3s}
+.member-row.expanded .m-chevron{transform:rotate(90deg)}
+.m-expand{display:none;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,212,64,.1);animation:slide-up .2s ease}
+.member-row.expanded .m-expand{display:block}
+.m-exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.m-exp-field{background:rgba(255,212,64,.03);border:1px solid rgba(255,212,64,.08);padding:8px 10px}
+.mef-lbl{font-family:var(--f-o);font-size:.38rem;letter-spacing:2px;color:rgba(255,212,64,.45);margin-bottom:3px}
+.mef-val{font-family:var(--f-b);font-size:.92rem;color:rgba(255,255,255,.8)}
+.m-exp-persona{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid}
+.m-exp-persona.rider{border-color:rgba(57,255,20,.25);background:rgba(57,255,20,.04)}
+.m-exp-persona.muscle{border-color:rgba(255,59,59,.25);background:rgba(255,59,59,.04)}
+.m-exp-persona.tech{border-color:rgba(0,191,255,.2);background:rgba(0,191,255,.04)}
+.m-exp-persona.chairman{border-color:rgba(255,212,64,.25);background:rgba(255,212,64,.04)}
+.m-exp-icon{font-size:1.4rem}
+.m-exp-type{font-family:var(--f-d);font-size:1.2rem;letter-spacing:3px}
+.m-exp-type.rider{color:var(--c-rider)}.m-exp-type.muscle{color:var(--c-muscle)}.m-exp-type.tech{color:var(--c-tech)}.m-exp-type.chairman{color:var(--g)}
+.m-exp-desc{font-family:var(--f-o);font-size:.42rem;letter-spacing:1px;color:rgba(255,255,255,.35);margin-top:2px}
+
+/* ════ RIDES PANEL ════ */
+.ride-card{background:var(--bg2);border:1px solid rgba(255,212,64,.12);padding:14px;cursor:pointer;display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;margin:0 12px 8px;transition:all .2s;border-radius:0}
+.ride-card:first-of-type{margin-top:10px}
+.ride-card.expanded{border-color:rgba(255,212,64,.35);background:rgba(255,212,64,.03)}
+.ride-card:active{background:rgba(255,212,64,.06)}
+.rc-date{text-align:center;background:rgba(255,212,64,.06);border:1px solid rgba(255,212,64,.18);padding:6px 4px}
+.rc-dd{font-family:var(--f-d);font-size:1.8rem;color:var(--g);line-height:1}
+.rc-mon{font-family:var(--f-o);font-size:.44rem;letter-spacing:2px;color:rgba(255,212,64,.6)}
+.rc-yr{font-family:var(--f-o);font-size:.36rem;color:rgba(255,255,255,.2)}
+.rc-tag{font-family:var(--f-o);font-size:.42rem;letter-spacing:3px;color:var(--amber);margin-bottom:4px}
+.rc-name{font-family:var(--f-d);font-size:1.15rem;letter-spacing:3px;color:#fff;line-height:1.1}
+.rc-route{font-family:var(--f-b);font-size:.8rem;color:rgba(255,255,255,.45);margin-top:3px}
+.rc-arrow{font-family:var(--f-d);font-size:1.6rem;color:rgba(255,212,64,.35);transition:transform .3s}
+.ride-card.expanded .rc-arrow{transform:rotate(90deg)}
+
+/* RIDE INFOGRAPHIC */
+.ride-infographic{display:none;margin:0 12px 8px;border:1px solid rgba(255,212,64,.25);border-top:none;background:#070705;animation:slide-up .3s ease}
+.ride-infographic.show{display:block}
+.ri-hero{background:linear-gradient(135deg,rgba(255,212,64,.06),rgba(255,212,64,.02));padding:14px;border-bottom:1px solid rgba(255,212,64,.12);display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.ri-stat{text-align:center}
+.ri-stat-val{font-family:var(--f-d);font-size:1.4rem;letter-spacing:2px}
+.ri-stat-lbl{font-family:var(--f-o);font-size:.36rem;letter-spacing:2px;color:rgba(255,255,255,.35);margin-top:2px}
+.ri-section{padding:10px 14px;border-bottom:1px solid rgba(255,212,64,.07)}
+.ri-sec-hdr{font-family:var(--f-o);font-size:.44rem;letter-spacing:4px;color:rgba(255,212,64,.55);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.ri-sec-hdr::after{content:'';flex:1;height:1px;background:rgba(255,212,64,.12)}
+.ri-start-block{background:rgba(57,255,20,.05);border:1px solid rgba(57,255,20,.2);padding:10px 12px;display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.ri-start-icon{font-size:1.4rem;flex-shrink:0}
+.ri-start-name{font-family:var(--f-d);font-size:1.1rem;letter-spacing:2px;color:var(--c-rider)}
+.ri-start-sub{font-family:var(--f-o);font-size:.42rem;letter-spacing:1px;color:rgba(255,255,255,.35)}
+
+/* TIMELINE */
+.ri-timeline{display:flex;flex-direction:column;gap:0}
+.rt-stop{display:flex;gap:10px;align-items:stretch;position:relative}
+.rt-node{display:flex;flex-direction:column;align-items:center;width:28px;flex-shrink:0}
+.rt-dot{width:12px;height:12px;border-radius:50%;border:2px solid;flex-shrink:0;margin-top:4px}
+.rt-dot.fuel{border-color:var(--amber);background:rgba(255,140,0,.2)}
+.rt-dot.food{border-color:var(--c-rider);background:rgba(57,255,20,.15)}
+.rt-dot.rest{border-color:var(--c-tech);background:rgba(0,191,255,.15)}
+.rt-dot.mandatory{border-color:var(--red);background:rgba(255,59,59,.2)}
+.rt-dot.overnight{border-color:var(--g);background:rgba(255,212,64,.2)}
+.rt-line{flex:1;width:2px;background:linear-gradient(180deg,rgba(255,212,64,.2),rgba(255,212,64,.05));margin:3px auto 0}
+.rt-stop:last-child .rt-line{display:none}
+.rt-content{flex:1;padding:4px 0 10px}
+.rt-km{font-family:var(--f-o);font-size:.38rem;letter-spacing:2px;color:rgba(255,212,64,.5);margin-bottom:2px}
+.rt-name{font-family:var(--f-d);font-size:1rem;letter-spacing:2px;color:#fff;line-height:1}
+.rt-loc{font-family:var(--f-b);font-size:.8rem;color:rgba(255,255,255,.4);margin-top:1px}
+.rt-badges{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap}
+.rt-badge{font-family:var(--f-o);font-size:.36rem;letter-spacing:1.5px;padding:2px 6px;border:1px solid}
+.rt-badge.fuel{color:var(--amber);border-color:rgba(255,140,0,.3);background:rgba(255,140,0,.06)}
+.rt-badge.food{color:var(--c-rider);border-color:rgba(57,255,20,.25);background:rgba(57,255,20,.05)}
+.rt-badge.rest{color:var(--c-tech);border-color:rgba(0,191,255,.25);background:rgba(0,191,255,.05)}
+.rt-badge.mandatory{color:var(--red);border-color:rgba(255,59,59,.3);background:rgba(255,59,59,.06)}
+.rt-badge.overnight{color:var(--g);border-color:rgba(255,212,64,.3);background:rgba(255,212,64,.06)}
+.rt-badge.duration{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.1);background:transparent}
+
+/* RULES */
+.ri-rules-list{display:flex;flex-direction:column;gap:5px}
+.ri-rule{display:flex;gap:8px;align-items:flex-start;font-family:var(--f-b);font-size:.88rem;color:rgba(255,255,255,.65);padding:5px 8px;border-left:2px solid rgba(255,59,59,.3)}
+.ri-rule-icon{color:var(--red);flex-shrink:0;font-size:.7rem;margin-top:3px}
+.speed-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,59,59,.07);border:1px solid rgba(255,59,59,.25);padding:8px 12px;margin-bottom:8px}
+.sb-icon{font-size:1.1rem}
+.sb-text{font-family:var(--f-d);font-size:1rem;letter-spacing:2px;color:var(--red)}
+.sb-sub{font-family:var(--f-o);font-size:.38rem;color:rgba(255,255,255,.35)}
+.ri-highlights{display:flex;gap:6px;flex-wrap:wrap}
+.ri-hl{font-family:var(--f-o);font-size:.42rem;letter-spacing:1px;padding:4px 9px;border:1px solid rgba(255,212,64,.2);color:rgba(255,212,64,.7);background:rgba(255,212,64,.04)}
+.ri-overnight-block{background:rgba(255,212,64,.05);border:1px solid rgba(255,212,64,.2);padding:8px 12px;display:flex;gap:8px;align-items:center}
+
+/* ════ TIERS PANEL ════ */
+.tier-list{padding:10px 12px;display:flex;flex-direction:column;gap:10px}
+.tier-card{background:var(--bg2);border:1px solid rgba(255,212,64,.12);padding:16px 14px;position:relative}
+.tier-card.active-tier{border-color:rgba(255,212,64,.4);background:rgba(255,212,64,.04)}
+.tier-card.cs{opacity:.5;pointer-events:none}
+.tc-pill{position:absolute;top:-1px;right:16px;font-family:var(--f-o);font-size:.42rem;letter-spacing:3px;padding:3px 9px}
+.tc-pill.open{background:var(--g);color:#050500}
+.tc-pill.soon{background:rgba(255,255,255,.08);color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.12)}
+.tc-pill.ventures{background:var(--pur);color:#fff}
+.tc-badge{font-family:var(--f-o);font-size:.47rem;letter-spacing:4px;color:rgba(255,212,64,.5);margin-bottom:4px}
+.tc-name{font-family:var(--f-d);font-size:1.6rem;letter-spacing:4px;color:#fff;margin-bottom:6px}
+.tc-price{font-family:var(--f-d);font-size:2.1rem;letter-spacing:2px;color:var(--g);text-shadow:0 0 12px rgba(255,212,64,.4)}
+.tc-price span{font-size:.52em;color:rgba(255,212,64,.55)}
+.tc-save{font-family:var(--f-o);font-size:.42rem;letter-spacing:2px;color:rgba(255,212,64,.5);margin-top:2px;margin-bottom:10px}
+.tc-features{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.tc-feat{font-family:var(--f-b);font-size:.9rem;color:rgba(255,255,255,.6);display:flex;gap:8px;align-items:flex-start}
+.tc-feat span{color:var(--g);flex-shrink:0;font-size:.65rem;margin-top:3px}
+.tc-cta{width:100%;padding:13px;border:none;cursor:pointer;font-family:var(--f-d);font-size:1.15rem;letter-spacing:4px;color:#050500}
+.ventures-preview-link{display:block;margin-top:10px;text-align:center;font-family:var(--f-o);font-size:.48rem;letter-spacing:3px;color:var(--pur);cursor:pointer;padding:8px;border:1px solid rgba(204,68,255,.2);background:rgba(204,68,255,.04)}
+
+/* ════ VENTURES PANEL ════ */
+#venturesPanel{background:var(--bg)}
+.ventures-lock-bar{background:rgba(204,68,255,.06);border-bottom:1px solid rgba(204,68,255,.25);padding:8px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.vlb-lock{font-size:1rem}
+.vlb-text{font-family:var(--f-o);font-size:.48rem;letter-spacing:3px;color:rgba(204,68,255,.7);line-height:1.7}
+.ventures-list{padding:10px 12px;display:flex;flex-direction:column;gap:10px}
+.venture-card{background:var(--bg2);border:1px solid rgba(255,212,64,.15);padding:14px;animation:venture-glow 3s ease-in-out infinite}
+.vc-top{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.vc-icon{width:40px;height:40px;border:1px solid rgba(255,212,64,.2);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;background:rgba(255,212,64,.04)}
+.vc-title-block{flex:1;min-width:0}
+.vc-name{font-family:var(--f-d);font-size:1.3rem;letter-spacing:3px;color:var(--g);line-height:1}
+.vc-nh{font-family:var(--f-o);font-size:.44rem;letter-spacing:3px;color:rgba(255,212,64,.5);margin-top:2px}
+.vc-location{font-family:var(--f-b);font-size:.85rem;color:rgba(255,255,255,.4)}
+.vc-status{font-family:var(--f-o);font-size:.4rem;letter-spacing:2px;padding:3px 8px;border:1px solid;align-self:flex-start;flex-shrink:0}
+.vc-status.planning{color:rgba(255,140,0,.7);border-color:rgba(255,140,0,.3);background:rgba(255,140,0,.06)}
+.vc-status.funded{color:var(--c-tech);border-color:rgba(0,191,255,.3);background:rgba(0,191,255,.06)}
+.vc-status.live{color:var(--c-rider);border-color:rgba(57,255,20,.3);background:rgba(57,255,20,.06)}
+.vc-desc{font-family:var(--f-b);font-size:.88rem;color:rgba(255,255,255,.5);margin-bottom:10px;line-height:1.5}
+.vc-financials{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,212,64,.1);margin-bottom:10px}
+.vc-fin{background:var(--bg2);padding:8px 10px}
+.vcf-lbl{font-family:var(--f-o);font-size:.36rem;letter-spacing:2px;color:rgba(255,212,64,.45);margin-bottom:2px}
+.vcf-val{font-family:var(--f-d);font-size:1rem;letter-spacing:1px;color:#fff}
+.vcf-val.green{color:var(--c-rider)}
+.vcf-val.gold{color:var(--g)}
+.vc-slots-bar{margin-top:4px}
+.vsb-lbl{font-family:var(--f-o);font-size:.38rem;letter-spacing:2px;color:rgba(255,255,255,.3);margin-bottom:4px;display:flex;justify-content:space-between}
+.vsb-track{height:4px;background:rgba(255,255,255,.06);overflow:hidden}
+.vsb-fill{height:100%;background:linear-gradient(90deg,var(--g),var(--amber));transition:width .8s ease}
+.vc-express-btn{width:100%;padding:11px;border:1px solid rgba(255,212,64,.25);background:rgba(255,212,64,.04);font-family:var(--f-d);font-size:1rem;letter-spacing:4px;color:rgba(255,212,64,.7);cursor:pointer;margin-top:10px;transition:all .2s}
+
+/* ════ JOIN WIZARD ════ */
+#joinPanel{background:var(--bg)}
+.wiz-prog-wrap{height:3px;background:rgba(255,212,64,.08);flex-shrink:0}
+.wiz-prog-fill{height:100%;width:10%;transition:width .5s ease;background:linear-gradient(90deg,var(--amber),var(--g),var(--g3));box-shadow:0 0 8px rgba(255,212,64,.6)}
+.wiz-label{padding:8px 16px 0;font-family:var(--f-o);font-size:.52rem;letter-spacing:3px;color:rgba(255,212,64,.5);flex-shrink:0}
+.join-step{display:none;flex-direction:column;padding:16px 16px 24px;flex:1}
+.join-step.active{display:flex;animation:slide-up .25s ease}
+.js-title{font-family:var(--f-d);font-size:2.2rem;letter-spacing:4px;color:#fff;margin-bottom:4px}
+.js-sub{font-family:var(--f-o);font-size:.52rem;letter-spacing:3px;color:rgba(255,212,64,.5);margin-bottom:18px}
+.js-body{flex:1;display:flex;flex-direction:column;gap:12px}
+.fg label{display:block;font-family:var(--f-o);font-size:.52rem;letter-spacing:3px;color:rgba(255,212,64,.55);margin-bottom:6px}
+.fg input,.fg select,.fg textarea{width:100%;background:rgba(255,212,64,.03);border:1px solid rgba(255,212,64,.15);padding:14px 16px;color:#fff;font-family:var(--f-b);font-size:1.1rem;outline:none;transition:border-color .3s;-webkit-appearance:none;border-radius:0}
+.fg input:focus,.fg select:focus{border-color:var(--g);box-shadow:0 0 14px rgba(255,212,64,.12)}
+.fg input::placeholder{color:rgba(255,255,255,.18)}
+.fg select option{background:#0C0C0C}
+.fg input.err{border-color:var(--red);animation:shake .4s ease}
+.fg input.ok{border-color:var(--grn)}
+.fg-result{margin-top:8px;padding:10px 14px;background:rgba(39,201,63,.06);border:1px solid rgba(39,201,63,.25);font-family:var(--f-o);font-size:.52rem;letter-spacing:2px;color:var(--grn);display:none}
+.fg-result.show{display:block;animation:slide-up .3s ease}
+.fg-err{margin-top:6px;font-family:var(--f-o);font-size:.48rem;letter-spacing:2px;color:var(--red);display:none}
+.fg-err.show{display:block}
+.btn-action{width:100%;padding:14px;border:none;cursor:pointer;font-family:var(--f-d);font-size:1.25rem;letter-spacing:4px;color:#050500;transition:all .2s}
+.btn-row{display:flex;gap:8px;margin-top:14px}
+.btn-back{flex:0 0 50px;padding:14px;border:1px solid rgba(255,212,64,.2);background:transparent;color:rgba(255,212,64,.6);font-family:var(--f-d);font-size:1rem;cursor:pointer;letter-spacing:2px}
+.btn-next{flex:1;padding:14px;border:none;cursor:pointer;font-family:var(--f-d);font-size:1.25rem;letter-spacing:4px;color:#050500}
+.btn-next:disabled{opacity:.3;pointer-events:none}
+.otp-wrap{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.otp-box{width:44px;height:56px;background:rgba(255,212,64,.03);border:1px solid rgba(255,212,64,.15);text-align:center;font-family:var(--f-o);font-size:1.4rem;color:var(--g);outline:none;border-radius:0;transition:border-color .3s}
+.otp-box:focus{border-color:var(--g);box-shadow:0 0 12px rgba(255,212,64,.15)}
+.persona-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.persona-tile{border:2px solid rgba(255,255,255,.08);padding:16px 8px;text-align:center;cursor:pointer;transition:all .25s;background:rgba(255,255,255,.02)}
+.persona-tile:active{transform:scale(.97)}
+.persona-tile.sel-rider{border-color:var(--c-rider);background:rgba(57,255,20,.08);box-shadow:0 0 20px rgba(57,255,20,.15)}
+.persona-tile.sel-muscle{border-color:var(--c-muscle);background:rgba(255,59,59,.08);box-shadow:0 0 20px rgba(255,59,59,.15)}
+.persona-tile.sel-tech{border-color:var(--c-tech);background:rgba(0,191,255,.08);box-shadow:0 0 20px rgba(0,191,255,.15)}
+.pt-icon{font-size:2rem;margin-bottom:8px}
+.pt-name{font-family:var(--f-d);font-size:1.1rem;letter-spacing:2px}
+.pt-name.rider{color:var(--c-rider)}.pt-name.muscle{color:var(--c-muscle)}.pt-name.tech{color:var(--c-tech)}
+.pt-desc{font-family:var(--f-o);font-size:.42rem;letter-spacing:1px;color:rgba(255,255,255,.35);margin-top:5px;line-height:1.6}
+.fg-avail{display:flex;align-items:center;gap:8px;margin-top:6px;font-family:var(--f-o);font-size:.52rem;letter-spacing:2px}
+.avail-ok{color:var(--grn);display:none}.avail-no{color:var(--red);display:none}.avail-checking{color:rgba(255,212,64,.6);display:none;animation:blink 1s infinite}
+.ts-card{border:1px solid rgba(255,212,64,.12);padding:14px;cursor:pointer;transition:all .2s;margin-bottom:6px}
+.ts-card.sel{border-color:var(--g);background:rgba(255,212,64,.07)}
+.ts-name{font-family:var(--f-d);font-size:1.3rem;letter-spacing:3px}
+.ts-price{font-family:var(--f-o);font-size:.72rem;color:var(--g);margin-top:3px}
+.ts-sub{font-family:var(--f-o);font-size:.44rem;color:rgba(255,255,255,.3);margin-top:2px}
+
+/* PAYMENT */
+.emul-log{background:rgba(0,0,0,.5);border:1px solid rgba(255,212,64,.1);padding:10px 12px;height:140px;overflow-y:auto;font-family:var(--f-o);font-size:.52rem;line-height:2.1;color:rgba(255,255,255,.35);scroll-behavior:smooth}
+.log-done{color:var(--g);font-weight:700;text-shadow:0 0 8px rgba(255,212,64,.5)}
+.log-line{animation:slide-up .25s ease}
+.prog-mob{height:3px;background:rgba(255,212,64,.08);overflow:hidden;margin:8px 0 14px}
+.prog-mob-fill{height:100%;width:0%;transition:width .5s ease;background:linear-gradient(90deg,var(--amber),var(--g),var(--g3))}
+
+/* PAYMENT UPI MODAL */
+.pay-modal-overlay{position:fixed;inset:0;z-index:5000;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.pay-modal{background:#0C0C08;border:1px solid rgba(255,212,64,.3);border-bottom:none;width:100%;max-width:480px;padding:20px;animation:modal-in .35s ease}
+.pay-modal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.pm-title{font-family:var(--f-d);font-size:1.6rem;letter-spacing:4px;color:var(--g)}
+.pm-close{font-family:var(--f-o);font-size:.5rem;letter-spacing:2px;color:rgba(255,255,255,.4);cursor:pointer;padding:6px 10px;border:1px solid rgba(255,255,255,.1)}
+.pay-amount-block{background:rgba(255,212,64,.06);border:1px solid rgba(255,212,64,.2);padding:14px;text-align:center;margin-bottom:16px}
+.pab-amount{font-family:var(--f-d);font-size:2.4rem;letter-spacing:4px;color:var(--g)}
+.pab-desc{font-family:var(--f-o);font-size:.48rem;letter-spacing:2px;color:rgba(255,255,255,.4);margin-top:4px}
+.pay-methods{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.pay-method-btn{padding:13px 16px;border:1px solid rgba(255,212,64,.15);background:rgba(255,212,64,.03);cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .2s;font-family:var(--f-b);font-size:1rem;color:#fff}
+.pay-method-btn.selected{border-color:var(--g);background:rgba(255,212,64,.08)}
+.pm-icon{font-size:1.3rem;flex-shrink:0}
+.pm-label{font-family:var(--f-d);font-size:1.1rem;letter-spacing:2px;flex:1}
+.pm-sub{font-family:var(--f-o);font-size:.4rem;color:rgba(255,255,255,.35);letter-spacing:1px}
+.upi-input-wrap{display:none;margin-top:-4px;margin-bottom:8px}
+.upi-input-wrap.show{display:block}
+.upi-input{width:100%;background:rgba(255,212,64,.03);border:1px solid rgba(255,212,64,.15);padding:12px 14px;color:#fff;font-family:var(--f-b);font-size:1rem;outline:none}
+.pay-confirm-btn{width:100%;padding:14px;border:none;cursor:pointer;font-family:var(--f-d);font-size:1.25rem;letter-spacing:4px;color:#050500}
+
+/* MEMBER CARD */
+.mc-wrap{width:100%;padding:0 0 4px;animation:card-deal .6s cubic-bezier(.22,1,.36,1)}
+.mc-card{width:100%;aspect-ratio:1.586/1;border:1.5px solid var(--g);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;position:relative;background:#0A0A04;transition:box-shadow .3s}
+.mc-header{padding:10px 14px 8px;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#111108,#0A0A04);border-bottom:1px solid rgba(255,212,64,.1);flex-shrink:0}
+.mc-persona-icon{font-size:1.6rem;flex-shrink:0;width:36px;text-align:center}
+.mc-center{flex:1;min-width:0}
+.mc-road-name{font-family:var(--f-d);font-size:clamp(1.1rem,4vw,1.4rem);letter-spacing:3px;color:#F5F0E0;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-road-sub{font-family:var(--f-o);font-size:.38rem;letter-spacing:2px;color:rgba(255,212,64,.4);margin-top:2px}
+.mc-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.mc-bbl{font-family:var(--f-d);font-size:.9rem;letter-spacing:4px;color:var(--g)}
+.mc-blood{background:#3d0808;border:1px solid #8b1a1a;color:#ff7070;font-family:var(--f-o);font-size:.55rem;font-weight:700;padding:3px 7px;letter-spacing:1px}
+.mc-body{flex:1;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid rgba(255,212,64,.08)}
+.mc-field{flex:1;padding:0 8px;border-right:1px solid rgba(255,212,64,.07)}
+.mc-field:first-child{padding-left:0}.mc-field:last-child{border-right:none}
+.mc-fl{font-family:var(--f-o);font-size:.34rem;letter-spacing:2px;color:rgba(255,212,64,.4);margin-bottom:3px}
+.mc-fv{font-family:var(--f-b);font-size:.85rem;color:rgba(255,255,255,.8);line-height:1.2;word-break:break-word}
+.mc-footer{padding:6px 14px;display:flex;justify-content:space-between;align-items:center;background:#060602;flex-shrink:0}
+.mc-tier-num{font-family:var(--f-o);font-size:.38rem;letter-spacing:2px;color:rgba(255,212,64,.5)}
+.mc-tagline{font-family:var(--f-o);font-size:.33rem;letter-spacing:2px;color:rgba(255,255,255,.18)}
+.mc-tap-hint{text-align:center;margin-top:5px;font-family:var(--f-o);font-size:.48rem;letter-spacing:2px;color:rgba(255,212,64,.4)}
+
+/* ════ JOBS PANEL ════ */
+#jobsPanel{background:var(--bg)}
+.jobs-filter-bar{background:#040402;border-bottom:1px solid rgba(255,212,64,.12);display:flex;overflow-x:auto;flex-shrink:0;padding:6px 10px;gap:6px;-webkit-overflow-scrolling:touch}
+.jobs-filter-bar::-webkit-scrollbar{display:none}
+.jf-btn{font-family:var(--f-o);font-size:.42rem;letter-spacing:2px;padding:6px 12px;border:1px solid rgba(255,212,64,.15);background:transparent;color:rgba(255,212,64,.5);cursor:pointer;white-space:nowrap;transition:all .2s;flex-shrink:0}
+.jf-btn.active{background:rgba(255,212,64,.1);border-color:rgba(255,212,64,.4);color:var(--g)}
+.jf-btn.cat-delivery.active{border-color:rgba(57,255,20,.4);color:var(--c-rider);background:rgba(57,255,20,.06)}
+.jf-btn.cat-fleet.active{border-color:rgba(0,191,255,.4);color:var(--c-tech);background:rgba(0,191,255,.06)}
+.jf-btn.cat-brand.active{border-color:rgba(255,140,0,.4);color:var(--amber);background:rgba(255,140,0,.06)}
+.jf-btn.cat-sales.active{border-color:rgba(255,59,59,.4);color:var(--red);background:rgba(255,59,59,.06)}
+.jf-btn.cat-lifestyle.active{border-color:rgba(204,68,255,.4);color:var(--pur);background:rgba(204,68,255,.06)}
+.jobs-list{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.post-job-banner{margin:0 12px 8px;background:rgba(255,212,64,.04);border:1px solid rgba(255,212,64,.2);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pjb-text{font-family:var(--f-o);font-size:.45rem;letter-spacing:2px;color:rgba(255,212,64,.6);line-height:1.8}
+.pjb-cta{font-family:var(--f-d);font-size:.9rem;letter-spacing:3px;padding:8px 14px;border:none;cursor:pointer;color:#050500;white-space:nowrap;background:linear-gradient(90deg,#8B5E00,#D4AF37,#FFE566,#D4AF37,#8B5E00);background-size:200%;animation:shimmer-cta 2s linear infinite;flex-shrink:0}
+.job-card{background:var(--bg2);border:1px solid rgba(255,212,64,.08);padding:12px 14px;cursor:pointer;transition:all .2s;position:relative}
+.job-card:hover{border-color:rgba(255,212,64,.2)}
+.jc-top{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.jc-company{font-family:var(--f-d);font-size:1.1rem;letter-spacing:2px;color:#fff;line-height:1}
+.jc-role{font-family:var(--f-b);font-size:.88rem;color:rgba(255,212,64,.7);margin-top:2px}
+.jc-cat-badge{font-family:var(--f-o);font-size:.38rem;letter-spacing:2px;padding:3px 8px;border:1px solid;align-self:flex-start;flex-shrink:0}
+.jc-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.jc-tag{font-family:var(--f-o);font-size:.4rem;letter-spacing:1.5px;padding:3px 8px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.45)}
+.jc-tag.remote{border-color:rgba(57,255,20,.2);color:rgba(57,255,20,.6)}
+.jc-tag.bike{border-color:rgba(255,140,0,.2);color:rgba(255,140,0,.6)}
+.jc-desc{font-family:var(--f-b);font-size:.85rem;color:rgba(255,255,255,.45);margin-bottom:10px;line-height:1.5}
+.jc-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.jc-salary{font-family:var(--f-d);font-size:1.1rem;letter-spacing:2px;color:var(--g)}
+.jc-apply-btn{font-family:var(--f-d);font-size:.85rem;letter-spacing:2px;padding:8px 14px;border:none;cursor:pointer;color:#050500;white-space:nowrap;background:linear-gradient(90deg,#8B5E00,#D4AF37,#FFE566,#D4AF37,#8B5E00);background-size:200%;animation:shimmer-cta 2s linear infinite}
+.jc-posted{font-family:var(--f-o);font-size:.38rem;letter-spacing:1px;color:rgba(255,255,255,.2)}
+
+/* IN-APP MESSAGE MODAL */
+.inapp-overlay{position:fixed;inset:0;z-index:6000;background:rgba(0,0,0,.88);display:flex;flex-direction:column;justify-content:flex-end}
+.inapp-modal{background:#0C0C08;border:1px solid rgba(255,212,64,.3);border-bottom:none;width:100%;max-width:480px;margin:0 auto;animation:modal-in .35s ease;display:flex;flex-direction:column;max-height:80vh}
+.iam-hdr{padding:14px 16px;border-bottom:1px solid rgba(255,212,64,.12);display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.iam-title{font-family:var(--f-d);font-size:1.4rem;letter-spacing:4px;color:var(--g)}
+.iam-close{font-family:var(--f-o);font-size:.48rem;letter-spacing:2px;color:rgba(255,255,255,.4);cursor:pointer;padding:6px 10px;border:1px solid rgba(255,255,255,.1)}
+.iam-job-info{padding:10px 16px;border-bottom:1px solid rgba(255,212,64,.08);flex-shrink:0}
+.iam-company{font-family:var(--f-d);font-size:1.2rem;letter-spacing:3px;color:#fff}
+.iam-role{font-family:var(--f-b);font-size:.88rem;color:rgba(255,212,64,.6)}
+.iam-chat{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.iam-msg{padding:8px 12px;max-width:85%;font-family:var(--f-b);font-size:.9rem;line-height:1.4;animation:app-msg-in .3s ease}
+.iam-msg.recruiter{border-left:2px solid rgba(255,212,64,.4);background:rgba(255,212,64,.04);color:rgba(255,255,255,.7);align-self:flex-start}
+.iam-msg.applicant{border-right:2px solid rgba(57,255,20,.4);background:rgba(57,255,20,.04);color:rgba(130,255,100,.9);align-self:flex-end;text-align:right}
+.iam-msg-lbl{font-family:var(--f-o);font-size:.36rem;letter-spacing:2px;color:rgba(255,255,255,.25);margin-bottom:3px}
+.iam-footer{padding:10px 16px;border-top:1px solid rgba(255,212,64,.1);flex-shrink:0}
+.iam-input-row{display:flex;gap:8px;margin-bottom:8px}
+.iam-input{flex:1;background:rgba(255,212,64,.03);border:1px solid rgba(255,212,64,.12);padding:10px 12px;color:#fff;font-family:var(--f-b);font-size:.9rem;outline:none}
+.iam-send{font-family:var(--f-d);font-size:.85rem;letter-spacing:2px;padding:10px 14px;border:none;cursor:pointer;color:#050500;background:linear-gradient(90deg,#8B5E00,#D4AF37,#FFE566,#D4AF37,#8B5E00);background-size:200%;animation:shimmer-cta 2s linear infinite}
+.iam-hint{font-family:var(--f-o);font-size:.4rem;letter-spacing:2px;color:rgba(255,255,255,.2)}
+
+/* POST JOB FLOW */
+.post-job-steps{padding:14px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
+
+/* STAMP */
+#goldFlash{position:fixed;inset:0;z-index:10001;background:radial-gradient(ellipse,rgba(255,220,60,.95),rgba(255,165,0,.7) 35%,rgba(100,60,0,.3) 70%,transparent);opacity:0;pointer-events:none;transition:opacity .1s}
+#goldFlash.active{opacity:1}
+#stampOverlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.88);opacity:0;pointer-events:none;transition:opacity .35s}
+#stampOverlay.active{opacity:1;pointer-events:all}
+#stampCard{background:#0C0C06;border:2px solid rgba(255,212,64,.4);padding:clamp(1.5rem,5vw,2.5rem);text-align:center;max-width:320px;width:88%;transform:scale(2.2) rotate(-12deg);opacity:0;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .34s;box-shadow:0 0 60px rgba(255,212,64,.25)}
+#stampOverlay.active #stampCard{transform:scale(1) rotate(0deg);opacity:1}
+#stampOverlay.fly-away #stampCard{transform:scale(.05) translate(-600px,-700px) rotate(900deg);opacity:0;transition:transform .68s cubic-bezier(.55,0,1,.45),opacity .32s .16s}
+.sc-crown{font-size:2rem;display:block;margin-bottom:.6rem}
+.sc-welcome{font-family:var(--f-o);font-size:.55rem;letter-spacing:5px;margin-bottom:.8rem}
+.sc-num{font-family:var(--f-o);font-size:.55rem;letter-spacing:3px;margin-bottom:.3rem}
+.sc-name{font-family:var(--f-d);font-size:clamp(1.5rem,5vw,2rem);letter-spacing:4px;margin-bottom:.25rem}
+.sc-bike{font-family:var(--f-b);font-size:.85rem;color:rgba(255,255,255,.35);margin-bottom:1rem}
+.sc-divider{width:50%;height:1px;margin:0 auto 1rem}
+.sc-seal{font-family:var(--f-o);font-size:.52rem;letter-spacing:6px}
+</style>
+</head>
+<body>
+
+<div id="goldFlash"></div>
+<div id="stampOverlay">
+  <div id="stampCard">
+    <span class="sc-crown gold-foil">♛</span>
+    <div class="sc-welcome gold-foil">WELCOME TO THE PACK</div>
+    <div class="sc-num gold-foil" id="scNum">BBL-80 08</div>
+    <div class="sc-name" style="color:#fff;text-shadow:0 0 20px rgba(255,255,255,.6)" id="scName">RIDER</div>
+    <div class="sc-bike" id="scBike">Motorcycle · City</div>
+    <div class="sc-divider gold-foil-bg"></div>
+    <div class="sc-seal gold-foil">BHRATHA BIKING LIMITED</div>
+  </div>
+</div>
+
+<!-- ═══ LANDING ═══ -->
+<div id="landing">
+  <div class="land-grid"></div>
+  <div class="land-scan"></div>
+  <div class="land-corner tl"></div><div class="land-corner tr"></div>
+  <div class="land-corner bl"></div><div class="land-corner br"></div>
+  <div class="land-logo">BBL</div>
+  <div class="land-fullname">BHRATHA BIKING LIMITED</div>
+  <div class="land-tagline">DRIVEN · DISCIPLINED · DESTINED</div>
+  <div class="land-stats">
+    <div class="ls-item"><div class="ls-val" id="landCount">007</div><div class="ls-label">PACK RIDERS</div></div>
+    <div class="ls-item"><div class="ls-val">6</div><div class="ls-label">INDIA STATES</div></div>
+    <div class="ls-item"><div class="ls-val">5</div><div class="ls-label">RIDES PLANNED</div></div>
+  </div>
+  <div class="land-trial-badge">⚡ 24-HOUR FULL DASH TRIAL — FREE · THEN ₹101/MONTH</div>
+  <button class="land-cta-primary gold-foil-bg" onclick="enterApp()">ENTER BIKER DASH — FREE TRIAL</button>
+  <button class="land-cta-sec" onclick="enterApp()">ALREADY A MEMBER · SIGN IN</button>
+  <div class="land-disclaimer">NO PAYMENT NOW · EXPLORE EVERYTHING · ₹101/MO AFTER TRIAL</div>
+</div>
+
+<!-- ═══ BOOT ═══ -->
+<div id="bootScreen">
+  <div class="boot-grid"></div>
+  <div class="boot-hud-scan"></div>
+  <div class="boot-logo">BBL</div>
+  <div class="boot-sub">BHRATHA BIKING LIMITED · CLUB OS</div>
+  <div class="boot-bar-wrap"><div class="boot-bar-fill" id="bootFill"></div></div>
+  <div class="boot-status" id="bootStatus">—</div>
+</div>
+
+<!-- ═══ MAIN SHELL ═══ -->
+<div id="shell">
+
+  <div id="statusBar">
+    <div class="sb-left">
+      <div class="sb-brand">BBL</div>
+      <div class="sb-dot sb-green"></div>
+      <div class="sb-sig">LIVE</div>
+    </div>
+    <div class="sb-right">
+      <div id="trialCountdown" style="font-family:var(--f-o);font-size:.45rem;color:rgba(255,140,0,.7);letter-spacing:1px">TRIAL: 23:59:44</div>
+      <div class="sb-time" id="liveTime">--:--</div>
+    </div>
+  </div>
+
+  <div id="screen">
+
+    <!-- ═══ HOME DASH (UNLOCKED) ═══ -->
+    <div class="view-panel" id="homePanel">
+      <div class="dash-topbar">
+        <div class="dash-tab act">// DASH</div>
+        <div class="dash-tab" onclick="switchPanel('ridesPanel',2);setNavIdx(2)">// RIDES</div>
+        <div class="dash-tab" onclick="switchPanel('packPanel',1);setNavIdx(1)">// PACK</div>
+        <div class="dash-tab" onclick="switchPanel('membershipPanel',3);setNavIdx(3)">// TIERS</div>
+        <div class="dash-tab" onclick="switchPanel('jobsPanel',5);setNavIdx(5)">// JOBS</div>
+        <div class="dash-tab-right">
+          <div class="dt-live"><div class="dt-live-dot"></div>LIVE</div>
+          <div class="dt-time" id="dashTime">--:--</div>
+        </div>
+      </div>
+
+      <div class="dash-grid" style="flex:1;min-height:0">
+        <!-- LEFT: PACK -->
+        <div class="dcol">
+          <div class="dcol-hdr"><div><div class="dch-tag">// PACK</div><div class="dch-title">MEMBERS</div></div></div>
+          <div class="pack-list" id="dashPackList"></div>
+        </div>
+
+        <!-- CENTER: COMMUNICATOR -->
+        <div class="dcol" style="background:#070705">
+          <div class="dcol-hdr"><div class="dch-tag">// LIVE CHANNEL</div><div class="dch-title" style="font-size:.85rem">COMMUNICATOR</div></div>
+          <div class="comm-body" id="dashCommBody"></div>
+          <div class="comm-input-row">
+            <div class="ci-box">// your signal...</div>
+            <div class="ci-send" onclick="sendDashMsg()">TX →</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: STATS + MAP -->
+        <div class="dcol" style="border-right:none">
+          <div class="dcol-hdr">
+            <div><div class="dch-tag">// STATS</div><div class="dch-title">MY BBL</div></div>
+          </div>
+          <div class="stat-row"><div class="sr-lbl">STATUS</div><div class="sr-val" style="font-size:.75rem;font-family:var(--f-o);color:var(--amber)">TRIAL ACTIVE</div><div class="sr-sub">24HR FREE · THEN ₹101</div></div>
+          <div class="stat-row"><div class="sr-lbl">PACK SIZE</div><div class="sr-val" id="dashMemberCount">007</div><div class="sr-sub">6 INDIA STATES</div></div>
+          <div class="stat-row"><div class="sr-lbl">NEXT RIDE</div><div class="sr-val" style="font-size:.9rem;font-family:var(--f-o)">22 MAR</div><div class="sr-sub">GHATS PILGR.</div></div>
+          <div class="stat-row"><div class="sr-lbl">OPEN JOBS</div><div class="sr-val" style="font-size:1rem">14</div><div class="sr-sub">5 CATEGORIES</div></div>
+          <div class="persona-bar-wrap">
+            <div class="pb-lbl">PACK MIX</div>
+            <div class="pb-track"><div class="pt-seg" id="pb-rider" style="background:var(--c-rider);opacity:.7"></div><div class="pt-seg" id="pb-muscle" style="background:var(--c-muscle);opacity:.7"></div><div class="pt-seg" id="pb-tech" style="background:var(--c-tech);opacity:.7"></div></div>
+            <div class="pb-legend"><div class="pb-leg" id="pb-rl" style="color:var(--c-rider)">— R</div><div class="pb-leg" id="pb-ml" style="color:var(--c-muscle)">— M</div><div class="pb-leg" id="pb-tl" style="color:var(--c-tech)">— T</div></div>
+          </div>
+          <!-- ANIMATED MAP -->
+          <div class="minimap-wrap">
+            <div class="mm-hdr">
+              <div class="mm-lbl">LIVE MAP</div>
+              <button class="maps-off-btn" id="mapsOffBtn" onclick="toggleMapsOff()">MAPS OFF</button>
+            </div>
+            <div class="ghost-label" id="ghostLabel">◉ GHOST MODE</div>
+            <svg id="livemap" width="100%" height="100%" viewBox="0 0 165 110" style="position:absolute;inset:0;top:18px">
+              <!-- India simplified outline -->
+              <path fill="rgba(255,212,64,.05)" stroke="rgba(255,212,64,.15)" stroke-width=".6"
+                d="M60,8 L82,4 L100,6 L114,16 L120,30 L118,50 L112,66 L100,80 L85,88 L68,86 L50,74 L36,56 L34,38 L40,22 Z"/>
+              <!-- State borders hint -->
+              <line x1="77" y1="4" x2="77" y2="88" stroke="rgba(255,212,64,.06)" stroke-width=".4"/>
+              <line x1="34" y1="46" x2="120" y2="46" stroke="rgba(255,212,64,.06)" stroke-width=".4"/>
+              <!-- Route lines -->
+              <polyline points="75,74 70,60 65,50 68,38" fill="none" stroke="rgba(57,255,20,.15)" stroke-width=".6" stroke-dasharray="3,2"/>
+              <!-- Member dots — animated by JS -->
+              <circle id="mdot-1" cx="75" cy="74" r="4" fill="rgba(255,212,64,.5)" stroke="var(--g)" stroke-width="1.2"/>
+              <circle id="mdot-1-ring" cx="75" cy="74" r="7" fill="none" stroke="rgba(255,212,64,.25)" stroke-width=".6"/>
+              <circle id="mdot-2" cx="72" cy="70" r="3" fill="rgba(57,255,20,.4)" stroke="var(--c-rider)" stroke-width=".8"/>
+              <circle id="mdot-3" cx="65" cy="38" r="3" fill="rgba(57,255,20,.35)" stroke="var(--c-rider)" stroke-width=".8"/>
+              <circle id="mdot-4" cx="77" cy="14" r="3" fill="rgba(255,59,59,.45)" stroke="var(--c-muscle)" stroke-width=".8"/>
+              <circle id="mdot-5" cx="100" cy="80" r="3" fill="rgba(0,191,255,.4)" stroke="var(--c-tech)" stroke-width=".8"/>
+              <circle id="mdot-6" cx="60" cy="55" r="2.5" fill="rgba(57,255,20,.3)" stroke="var(--c-rider)" stroke-width=".7"/>
+              <circle id="mdot-7" cx="96" cy="60" r="2.5" fill="rgba(0,191,255,.35)" stroke="var(--c-tech)" stroke-width=".7"/>
+              <!-- City labels -->
+              <text x="68" y="79" font-family="Orbitron,sans-serif" font-size="4.5" fill="rgba(255,212,64,.6)" letter-spacing=".5">BLR</text>
+              <text x="55" y="38" font-family="Orbitron,sans-serif" font-size="3.8" fill="rgba(255,255,255,.25)">MUM</text>
+              <text x="68" y="12" font-family="Orbitron,sans-serif" font-size="3.8" fill="rgba(255,255,255,.22)">DEL</text>
+              <text x="90" y="83" font-family="Orbitron,sans-serif" font-size="3.8" fill="rgba(255,255,255,.22)">CHN</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRIAL BANNER -->
+      <div class="trial-banner">
+        <div class="tb-left">
+          <div class="tb-title">⚡ 24-HR TRIAL ACTIVE</div>
+          <div class="tb-sub">FULL DASH UNLOCKED · ₹101/MO AFTER TRIAL</div>
+        </div>
+        <button class="tb-cta" onclick="openPayModal()">JOIN ₹101 →</button>
+      </div>
+    </div>
+
+    <!-- ═══ PACK PANEL ═══ -->
+    <div class="view-panel" id="packPanel">
+      <div class="panel-hdr">
+        <div class="panel-title-sm">// members.list()</div>
+        <div class="panel-title">THE <span>PACK</span></div>
+      </div>
+      <div class="members-list" id="membersList"></div>
+    </div>
+
+    <!-- ═══ RIDES PANEL ═══ -->
+    <div class="view-panel" id="ridesPanel">
+      <div class="panel-hdr">
+        <div class="panel-title-sm">// rides.upcoming() · tap to expand briefing</div>
+        <div class="panel-title">RIDE <span>CALENDAR</span></div>
+      </div>
+      <div id="ridesContainer"></div>
+    </div>
+
+    <!-- ═══ TIERS PANEL ═══ -->
+    <div class="view-panel" id="membershipPanel">
+      <div class="panel-hdr">
+        <div class="panel-title-sm">// membership.tiers()</div>
+        <div class="panel-title">CHOOSE <span>TIER</span></div>
+      </div>
+      <div class="tier-list">
+        <div class="tier-card active-tier" style="position:relative">
+          <div class="tc-pill open">FREE · TRIAL ACTIVE</div>
+          <div class="tc-badge">TIER · 01 · PROFILE</div>
+          <div class="tc-name">VERIFIED RIDER</div>
+          <div class="tc-price">FREE<span> forever</span></div>
+          <div class="tc-features">
+            <div class="tc-feat"><span>◆</span>DL-verified identity · Your BBL number</div>
+            <div class="tc-feat"><span>◆</span>Digital member card with persona color</div>
+            <div class="tc-feat"><span>◆</span>View all upcoming rides & pack roster</div>
+            <div class="tc-feat"><span>◆</span>BBL Jobs Portal — browse & apply</div>
+          </div>
+          <button class="tc-cta gold-foil-bg" onclick="switchPanel('joinPanel',4);setNavIdx(4)">CREATE FREE PROFILE →</button>
+        </div>
+        <div class="tier-card active-tier" style="position:relative">
+          <div class="tc-pill open">24HR TRIAL NOW FREE</div>
+          <div class="tc-badge">TIER · 02 · PACK MEMBER</div>
+          <div class="tc-name">PACK MEMBER</div>
+          <div class="tc-price">₹101<span>/mo</span></div>
+          <div class="tc-save">OR ₹1,001/YEAR · SAVE 2 MONTHS</div>
+          <div class="tc-features">
+            <div class="tc-feat"><span>◆</span>Everything in Verified Rider</div>
+            <div class="tc-feat"><span>◆</span>Biker Dash — Full Command OS</div>
+            <div class="tc-feat"><span>◆</span>Pack Communicator — live channels</div>
+            <div class="tc-feat"><span>◆</span>BBL Maps — live member tracking</div>
+            <div class="tc-feat"><span>◆</span>Create & organise your own rides</div>
+            <div class="tc-feat"><span>◆</span>Post jobs (₹101 flat per listing)</div>
+          </div>
+          <button class="tc-cta gold-foil-bg" onclick="openPayModal()">GET BIKER DASH →</button>
+        </div>
+        <div class="tier-card" style="position:relative;border-color:rgba(204,68,255,.25);background:rgba(204,68,255,.03)">
+          <div class="tc-pill ventures">ALPHA · VENTURES ACCESS</div>
+          <div class="tc-badge">TIER · 03 · ALPHA MEMBER ♛</div>
+          <div class="tc-name" style="color:var(--pur)">ALPHA MEMBER</div>
+          <div class="tc-price" style="color:var(--pur)">₹1,00,001<span>/yr</span></div>
+          <div class="tc-features">
+            <div class="tc-feat"><span style="color:var(--pur)">◆</span>Everything in Pack Member</div>
+            <div class="tc-feat"><span style="color:var(--pur)">◆</span>BBL Ventures — Highway business equity</div>
+            <div class="tc-feat"><span style="color:var(--pur)">◆</span>Revenue sharing from NH cafés, motels, pods</div>
+            <div class="tc-feat"><span style="color:var(--pur)">◆</span>Shareholder certificate · Founder line direct</div>
+            <div class="tc-feat"><span style="color:var(--pur)">◆</span>Alpha chapter summits · Site visits</div>
+          </div>
+          <button class="tc-cta" style="background:linear-gradient(90deg,#5a006a,var(--pur),#cc88ff,var(--pur),#5a006a);background-size:200%;animation:shimmer-cta 2s linear infinite;color:#fff" onclick="switchPanel('venturesPanel',6);setNavIdx(6)">VIEW BBL VENTURES →</button>
+          <div class="ventures-preview-link" onclick="switchPanel('venturesPanel',6);setNavIdx(6)">🏗️ NH CAFÉS · MOTELS · SLEEP PODS · RESTROOMS · FUEL NODES → SEE ALL PROJECTS</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ JOIN WIZARD ═══ -->
+    <div class="view-panel" id="joinPanel">
+      <div class="panel-hdr" style="flex-shrink:0">
+        <div class="panel-title-sm">// membership.apply() · FREE</div>
+        <div class="panel-title">JOIN THE <span>PACK</span></div>
+      </div>
+      <div class="wiz-prog-wrap"><div class="wiz-prog-fill" id="wizProg"></div></div>
+      <div class="wiz-label" id="wizLabel">STEP 1 OF 10 · DRIVING LICENCE</div>
+
+      <div class="join-step active" id="step1">
+        <div class="js-title">DL NUMBER</div><div class="js-sub">DRIVING LICENCE VERIFICATION</div>
+        <div class="js-body">
+          <div class="fg"><label>// driving_licence_number</label><input id="dlInput" placeholder="e.g. KA01DL2024001" style="text-transform:uppercase"></div>
+          <button class="btn-action gold-foil-bg" onclick="verifyDL()">⚡ VERIFY LICENCE</button>
+          <div class="fg-result" id="dlResult"></div>
+          <div class="fg-err" id="dlErr">Invalid DL format. Try: KA01DL2024001</div>
+          <div class="btn-row" style="margin-top:auto"><button class="btn-next gold-foil-bg" id="dlNext" onclick="goToStep(2)" disabled>NEXT →</button></div>
+        </div>
+      </div>
+
+      <div class="join-step" id="step2">
+        <div class="js-title">PHONE + OTP</div><div class="js-sub">SECURE VERIFICATION</div>
+        <div class="js-body">
+          <div class="fg"><label>// mobile_number</label><input id="phoneInput" type="tel" placeholder="+91 98765 43210" maxlength="13"></div>
+          <button class="btn-action gold-foil-bg" id="sendOtpBtn" onclick="sendOTP()">SEND OTP →</button>
+          <div id="otpSection" style="display:none">
+            <div class="fg-result show">✓ OTP sent · Demo code: 111111</div>
+            <div class="fg" style="margin-top:10px"><label>// enter_6_digit_otp</label></div>
+            <div class="otp-wrap">
+              <input class="otp-box" maxlength="1" id="o1" oninput="otpAdvance(this,'o2')" onkeydown="otpBack(event,this,'')">
+              <input class="otp-box" maxlength="1" id="o2" oninput="otpAdvance(this,'o3')" onkeydown="otpBack(event,this,'o1')">
+              <input class="otp-box" maxlength="1" id="o3" oninput="otpAdvance(this,'o4')" onkeydown="otpBack(event,this,'o2')">
+              <input class="otp-box" maxlength="1" id="o4" oninput="otpAdvance(this,'o5')" onkeydown="otpBack(event,this,'o3')">
+              <input class="otp-box" maxlength="1" id="o5" oninput="otpAdvance(this,'o6')" onkeydown="otpBack(event,this,'o4')">
+              <input class="otp-box" maxlength="1" id="o6" oninput="otpAdvance(this,'')" onkeydown="otpBack(event,this,'o5')">
+            </div>
+            <div class="fg-err" id="otpErr">Incorrect OTP. Hint: 111111</div>
+            <button class="btn-action gold-foil-bg" onclick="verifyOTP()">VERIFY OTP →</button>
+          </div>
+          <div class="btn-row" style="margin-top:auto">
+            <button class="btn-back" onclick="goToStep(1)">‹</button>
+            <button class="btn-next gold-foil-bg" id="otpNext" onclick="goToStep(3)" disabled>NEXT →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="join-step" id="step3">
+        <div class="js-title">EMAIL</div><div class="js-sub">YOUR CONTACT ADDRESS</div>
+        <div class="js-body">
+          <div class="fg"><label>// email_address</label><input id="emailInput" type="email" placeholder="rider@domain.com"></div>
+          <div class="fg-err" id="emailErr">Enter a valid email address</div>
+          <div class="btn-row" style="margin-top:auto">
+            <button class="btn-back" onclick="goToStep(2)">‹</button>
+            <button class="btn-next gold-foil-bg" onclick="submitEmail()">NEXT →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="join-step" id="step4">
+        <div class="js-title">YOUR NAME</div><div class="js-sub">LEGAL + ROAD NAME</div>
+        <div class="js-body">
+          <div class="fg"><label>// legal_name · from DL</label><input id="legalNameDisp" readonly style="background:rgba(255,212,64,.06);border-color:rgba(255,212,64,.3);color:rgba(255,212,64,.8)"></div>
+          <div class="fg" style="margin-top:6px"><label>// road_name · your BBL identity</label><input id="roadNameInput" placeholder="e.g. IRON HAWK" style="text-transform:uppercase" oninput="checkRoadNameAvail()"></div>
+          <div class="fg-avail"><span class="avail-checking" id="rnChecking">⟳ CHECKING...</span><span class="avail-ok" id="rnOk">✓ AVAILABLE — LOCKED IN</span><span class="avail-no" id="rnNo">✗ TAKEN — TRY ANOTHER</span></div>
+          <div class="btn-row" style="margin-top:auto">
+            <button class="btn-back" onclick="goToStep(3)">‹</button>
+            <button class="btn-next gold-foil-bg" id="rnNext" onclick="goToStep(5)" disabled>NEXT →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="join-step" id="step5">
+        <div class="js-title">YOUR MACHINE</div><div class="js-sub">REGISTERED MOTORCYCLE</div>
+        <div class="js-body">
+          <div class="fg"><label>// bike_brand</label><select id="bikeBrand" onchange="populateModels()"><option value="" disabled selected>Select brand</option></select></div>
+          <div class="fg"><label>// bike_model</label><select id="bikeModel" disabled><option value="" disabled selected>Select model</option></select></div>
+          <div class="btn-row" style="margin-top:auto">
+            <button class="btn-back" onclick="goToStep(4)">‹</button>
+            <button class="btn-next gold-foil-bg" id="bikeNext" onclick="submitBike()" disabled>NEXT →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="join-step" id="step6">
+        <div class="js-title">PARKED AT</div><div class="js-sub">YOUR BASE LOCATION</div>
+        <div class="js-body">
+          <div class="fg"><label>// pincode · 6 digits</label><input id="pincodeInput" type="number" placeholder="e.g. 560001" maxlength="6" oninput="lookupPincode()" style="-moz-appearance:textfield"></div>
+          <div class="fg-result" id="pincodeResult"></div>
+          <div class="fg" id="cityManualWrap" style="display:none;margin-top:6px"><label>// city_name · enter manually</label><input id="cityManual" placeholder="Your city"></div>
+          <div class="btn-row" style="margin-top:auto">
+            <button class="btn-back" onclick="goToStep(5)">‹</button>
+            <button class="btn-next gold-foil-bg" id="pincodeNext" onclick="submitPincode()" disabled>NEXT →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="join-step" id="step7">
+        <div class="js-title">YOUR PERSONA</div><div class="js-sub">WHO ARE YOU IN THE PACK</div>
+        <div class="js-body">
+          <div class="persona-grid">
+            <div class="persona-tile" id="pt-rider" onclick="selectPersona('rider',this)"><div class="pt-icon">🏍️</div><div class="pt-name rider">RIDER</div><div class="pt-desc">Road is life. The engine of BBL.</div></div>
+            <div class="persona-tile" id="pt-muscle" onclick="selectPersona('muscle',this)"><div class="pt-icon">💪</div><div class="pt-name muscle">MUSCLE</div><div class="pt-desc">Moves money. Builds empires.</div></div>
+            <div class="persona-tile" id="pt-tech" onclick="selectPersona('tech',this)"><div class="pt-icon">💻</div><div class="pt-name tech">TECH</div><div class="pt-desc">Digital engine of the pack.</div></div>
+          </div>
+          <div id="personaPreview" style="display:none;padding:14px;border:2px solid;margin-top:4px;text-align:center;transition:all .3s">
+            <div id="pp-icon" style="font-size:2.5rem;margin-bottom:8px"></div>
+            <div id="pp-name" style="font-family:var(--f-d);font-size:1.6rem;letter-spacing:5px;margin-bottom:4px"></div>
+            <div id="pp-tagline" style="font-family:var(--f-o);font-size:.48rem;letter-spacing:3px;color:rgba(255,255,255,.45)"></div>
+          </div>
+          <div class="btn-row" style="margin-top:auto">
+            <button class="btn-back" onclick="goToStep(6)">‹</button>
+            <button class="btn-next gold-foil-bg" id="personaNext" onclick="goToStep(8)" disabled>NEXT →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="join-step" id="step8">
+        <div class="js-title">DREAM SPACE</div><div class="js-sub">YOUR COWORKING DESTINATION</div>
+        <div class="js-body">
+          <div class="fg"><label>// coworking_space_name</label><input id="dreamInput" placeholder="e.g. 91Springboard, Koramangala"></div>
+          <div style="font-family:var(--f-o);font-size:.48rem;letter-spacing:2px;color:rgba(255,255,255,.25);margin-top:4px;line-height:1.8">Where you'd ride to work from. The space that fits your vibe.</div>
+          <div class="btn-row" style="margin-top:auto">
+            <button class="btn-back" onclick="goToStep(7)">‹</button>
+            <button class="btn-next gold-foil-bg" onclick="submitDream()">NEXT →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="join-step" id="step9">
+        <div class="js-title">BLOOD TYPE</div><div class="js-sub">CRITICAL — ON YOUR CARD</div>
+        <div class="js-body">
+          <div class="fg"><label>// blood_group</label>
+            <select id="bloodInput"><option value="" disabled selected>Select blood type</option>
+              <option>A+</option><option>A−</option><option>B+</option><option>B−</option><option>AB+</option><option>AB−</option><option>O+</option><option>O−</option>
+            </select>
+          </div>
+          <div style="font-family:var(--f-o);font-size:.48rem;letter-spacing:2px;color:rgba(255,212,64,.4);margin-top:6px;padding:10px;border:1px solid rgba(255,212,64,.12);line-height:1.8">◆ Displayed on your member card for roadside emergencies</div>
+          <div class="btn-row" style="margin-top:auto">
+            <button class="btn-back" onclick="goToStep(8)">‹</button>
+            <button class="btn-next gold-foil-bg" onclick="submitBlood()">NEXT →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="join-step" id="step10">
+        <div class="js-title">YOUR BBL NUMBER</div><div class="js-sub">CONFIRM + PAY ₹101</div>
+        <div class="js-body">
+          <div id="step10-confirm">
+            <div style="background:rgba(255,212,64,.04);border:1px solid rgba(255,212,64,.2);padding:16px;margin-bottom:14px">
+              <div style="font-family:var(--f-o);font-size:.5rem;letter-spacing:3px;color:rgba(255,212,64,.5);margin-bottom:8px">// YOUR BBL IDENTITY</div>
+              <div style="font-family:var(--f-d);font-size:2rem;letter-spacing:5px;color:var(--g)" id="confirmNum">BBL-80 08</div>
+              <div style="font-family:var(--f-b);font-size:1rem;color:rgba(255,255,255,.6);margin-top:4px" id="confirmName">—</div>
+            </div>
+            <!-- TIER SELECT -->
+            <div class="ts-card sel" id="tsFree" onclick="selectTier('free',this)"><div class="ts-name" style="color:var(--g)">FREE PROFILE</div><div class="ts-price">₹0 / Forever</div><div class="ts-sub">Verified rider identity · No Dash access</div></div>
+            <div class="ts-card" id="tsPack" onclick="selectTier('pack',this)"><div class="ts-name" style="color:var(--g)">PACK MEMBER</div><div class="ts-price">₹101 / Month</div><div class="ts-sub">Full Dash · Communicator · Maps · Jobs post</div></div>
+            <div class="btn-row">
+              <button class="btn-back" onclick="goToStep(9)">‹</button>
+              <button class="btn-next gold-foil-bg" id="finalJoinBtn" onclick="startJoinFlow()">CLAIM PROFILE →</button>
+            </div>
+          </div>
+          <div id="paymentArea" style="display:none">
+            <div style="font-family:var(--f-d);font-size:1.4rem;letter-spacing:4px;color:var(--g);margin-bottom:10px" id="payAreaTitle">REGISTERING</div>
+            <div class="emul-log" id="payLog"></div>
+            <div class="prog-mob"><div class="prog-mob-fill" id="payFill"></div></div>
+            <div id="cardReveal"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ JOBS PANEL ═══ -->
+    <div class="view-panel" id="jobsPanel">
+      <div class="panel-hdr">
+        <div class="panel-title-sm">// jobs.bbl() · direct · no middleman</div>
+        <div class="panel-title">BIKING <span>JOBS</span></div>
+      </div>
+      <div class="jobs-filter-bar">
+        <button class="jf-btn active" onclick="filterJobs('ALL',this)">ALL JOBS</button>
+        <button class="jf-btn cat-delivery" onclick="filterJobs('DELIVERY',this)">🏍 DELIVERY</button>
+        <button class="jf-btn cat-fleet" onclick="filterJobs('FLEET',this)">🔧 FLEET OPS</button>
+        <button class="jf-btn cat-brand" onclick="filterJobs('BRAND',this)">🌟 AMBASSADOR</button>
+        <button class="jf-btn cat-sales" onclick="filterJobs('SALES',this)">💼 FIELD SALES</button>
+        <button class="jf-btn cat-lifestyle" onclick="filterJobs('LIFESTYLE',this)">🎯 LIFESTYLE</button>
+      </div>
+      <div class="post-job-banner">
+        <div class="pjb-text">RECRUITER? POST YOUR JOB DIRECTLY<br>₹101 FLAT · NO SUBSCRIPTION · GOES LIVE IN 2 HRS</div>
+        <button class="pjb-cta" onclick="openPostJob()">POST JOB →</button>
+      </div>
+      <div class="jobs-list" id="jobsList"></div>
+    </div>
+
+    <!-- ═══ VENTURES PANEL ═══ -->
+    <div class="view-panel" id="venturesPanel">
+      <div class="panel-hdr">
+        <div class="panel-title-sm">// alpha.ventures() · ₹1,00,001/yr</div>
+        <div class="panel-title">BBL <span>VENTURES</span></div>
+      </div>
+      <div class="ventures-lock-bar">
+        <div class="vlb-lock">👑</div>
+        <div class="vlb-text">ALPHA MEMBER EXCLUSIVE · HIGHWAY BUSINESS PORTFOLIO<br>REVENUE SHARING · EQUITY PARTICIPATION · SITE VISITS INCLUDED</div>
+      </div>
+      <div class="ventures-list" id="venturesList"></div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM NAV (6 items) -->
+  <div id="bottomNav">
+    <button class="bnav-btn active" onclick="switchPanel('homePanel',0);setNav(this)"><div class="bnav-icon">⚡</div><div class="bnav-label">DASH</div></button>
+    <button class="bnav-btn" onclick="switchPanel('packPanel',1);setNav(this)"><div class="bnav-icon">👥</div><div class="bnav-label">PACK</div></button>
+    <button class="bnav-btn" onclick="switchPanel('ridesPanel',2);setNav(this)"><div class="bnav-icon">🗺️</div><div class="bnav-label">RIDES</div></button>
+    <button class="bnav-btn" onclick="switchPanel('membershipPanel',3);setNav(this)"><div class="bnav-icon">🏅</div><div class="bnav-label">TIERS</div></button>
+    <button class="bnav-btn" onclick="switchPanel('joinPanel',4);setNav(this)"><div class="bnav-icon">➕</div><div class="bnav-label">JOIN</div></button>
+    <button class="bnav-btn" onclick="switchPanel('jobsPanel',5);setNav(this)"><div class="bnav-icon">💼</div><div class="bnav-label">JOBS</div></button>
+  </div>
+
+</div>
+
+<!-- PAY MODAL -->
+<div id="payModal" style="display:none" class="pay-modal-overlay" onclick="if(event.target===this)closePayModal()">
+  <div class="pay-modal">
+    <div class="pay-modal-hdr">
+      <div class="pm-title">PAY ₹101</div>
+      <div class="pm-close" onclick="closePayModal()">✕ CLOSE</div>
+    </div>
+    <div class="pay-amount-block">
+      <div class="pab-amount">₹101</div>
+      <div class="pab-desc">PACK MEMBER · BIKER DASH FULL ACCESS · PER MONTH</div>
+    </div>
+    <div class="pay-methods">
+      <div class="pay-method-btn selected" id="pm-upi" onclick="selectPayMethod('upi')">
+        <div class="pm-icon">📱</div>
+        <div style="flex:1"><div class="pm-label">UPI</div><div class="pm-sub">GPay · PhonePe · BHIM · Paytm</div></div>
+        <div style="font-family:var(--f-o);font-size:.4rem;color:rgba(57,255,20,.6)">INSTANT</div>
+      </div>
+      <div class="upi-input-wrap show" id="upiInputWrap">
+        <input class="upi-input" id="upiId" placeholder="yourname@upi" value="">
+      </div>
+      <div class="pay-method-btn" id="pm-card" onclick="selectPayMethod('card')">
+        <div class="pm-icon">💳</div>
+        <div style="flex:1"><div class="pm-label">CARD</div><div class="pm-sub">Visa · Mastercard · RuPay</div></div>
+      </div>
+      <div class="pay-method-btn" id="pm-netbanking" onclick="selectPayMethod('netbanking')">
+        <div class="pm-icon">🏦</div>
+        <div style="flex:1"><div class="pm-label">NET BANKING</div><div class="pm-sub">All major banks</div></div>
+      </div>
+    </div>
+    <button class="pay-confirm-btn gold-foil-bg" onclick="processPayment()">⚡ PAY ₹101 — JOIN NOW</button>
+    <div style="font-family:var(--f-o);font-size:.4rem;letter-spacing:2px;color:rgba(255,255,255,.2);text-align:center;margin-top:10px">SECURED · BBL SECRETARIAT · CANCEL ANYTIME</div>
+  </div>
+</div>
+
+<!-- IN-APP MESSAGE MODAL -->
+<div id="inappModal" style="display:none" class="inapp-overlay" onclick="if(event.target===this)closeInapp()">
+  <div class="inapp-modal">
+    <div class="iam-hdr">
+      <div class="iam-title">IN-APP MESSAGE</div>
+      <div class="iam-close" onclick="closeInapp()">✕</div>
+    </div>
+    <div class="iam-job-info">
+      <div class="iam-company" id="iamCompany">Company Name</div>
+      <div class="iam-role" id="iamRole">Role Title</div>
+    </div>
+    <div class="iam-chat" id="iamChat"></div>
+    <div class="iam-footer">
+      <div class="iam-input-row">
+        <input class="iam-input" id="iamInput" placeholder="Type your message...">
+        <button class="iam-send" onclick="sendIamMsg()">SEND</button>
+      </div>
+      <div class="iam-hint">// BBL in-app messaging · recruiter notified instantly</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══ DATA ═══ */
+const DL_DB={'KA01DL2024001':{name:'Arjun Krishnamurthy',dob:'15 Mar 1990',state:'Karnataka'},'MH02DL2023045':{name:'Priya Nair',dob:'22 Jun 1988',state:'Maharashtra'},'DL03DL2022078':{name:'Vikram Singh',dob:'08 Nov 1985',state:'Delhi'},'TN04DL2021034':{name:'Sneha Ramesh',dob:'30 Jan 1992',state:'Tamil Nadu'},'TS05DL2020056':{name:'Rahul Desai',dob:'14 Sep 1987',state:'Telangana'},'KL06DL2019023':{name:'Meera Pillai',dob:'05 Apr 1993',state:'Kerala'},'RJ07DL2018067':{name:'Rohit Sharma',dob:'11 Dec 1989',state:'Rajasthan'}};
+const STATE_MAP={KA:'Karnataka',MH:'Maharashtra',DL:'Delhi',TN:'Tamil Nadu',TS:'Telangana',KL:'Kerala',RJ:'Rajasthan',UP:'Uttar Pradesh',GJ:'Gujarat',WB:'West Bengal'};
+const TAKEN=['GHOST','THUNDER','PHANTOM','SHADOW','DEMON','BEAST','IRON HORSE','VIPER','COBRA','HAWK','WOLF'];
+const PINCODE_DB={'560001':'Bengaluru, Karnataka','560034':'Bengaluru, Karnataka','560095':'Bengaluru, Karnataka','400001':'Mumbai, Maharashtra','110001':'New Delhi, Delhi','600001':'Chennai, Tamil Nadu','500001':'Hyderabad, Telangana','411001':'Pune, Maharashtra','302001':'Jaipur, Rajasthan','682001':'Kochi, Kerala'};
+const BIKES={'Royal Enfield':['Himalayan 450','Classic 350','Meteor 350','Hunter 350','Interceptor 650','Continental GT 650'],'KTM':['Duke 390','Duke 200','Adventure 390','RC 390','Duke 890 R'],'Kawasaki':['Z400','Ninja 400','Z900','Ninja 650','Versys 650'],'Bajaj':['Pulsar NS200','Pulsar N250','Dominar 400'],'Honda':['CB300R','CB500X','CB650R','Africa Twin'],'Yamaha':['FZ-S V3','MT-15 V2','R15 V4','MT-07'],'Triumph':['Speed 400','Scrambler 400X','Tiger 660','Tiger 900'],'BMW':['G 310 R','G 310 GS','F 900 R','R 1250 GS'],'Harley-Davidson':['X440','Sportster S','Fat Bob 114'],'TVS':['Apache RTR 200 4V','Apache RR 310'],'Other':['Custom Build','Other']};
+const PERSONA_DATA={rider:{icon:'🏍️',color:'var(--c-rider)',cls:'rider',label:'RIDER',tagline:'ROAD IS LIFE · ALWAYS ON TWO WHEELS'},muscle:{icon:'💪',color:'var(--c-muscle)',cls:'muscle',label:'MUSCLE',tagline:'MOVES MONEY · BUILDS EMPIRES'},tech:{icon:'💻',color:'var(--c-tech)',cls:'tech',label:'TECH',tagline:'DIGITAL ENGINE · BUILDS IN THE DARK'}};
+
+const memberDB=[
+  {n:1,roadName:'FOUNDER · 10 01',bike:'KTM 890 Duke R',city:'BENGALURU',persona:'chairman',chair:true,dream:'IPNOTEC HQ',blood:'O+'},
+  {n:2,roadName:'20 02',bike:'KTM Duke 390',city:'BENGALURU',persona:'rider',blood:'B+',dream:'91Springboard'},
+  {n:3,roadName:'30 03',bike:'Kawasaki Z900',city:'MUMBAI',persona:'rider',blood:'A+',dream:'Innov8 BKC'},
+  {n:4,roadName:'40 04',bike:'BMW R 1250 GS',city:'DELHI',persona:'muscle',blood:'O-',dream:'WeWork CP'},
+  {n:5,roadName:'50 05',bike:'Triumph Tiger 900',city:'CHENNAI',persona:'tech',blood:'AB+',dream:'NASSCOM Hub'},
+  {n:6,roadName:'60 06',bike:'RE Himalayan 450',city:'PUNE',persona:'rider',blood:'B-',dream:'CoWork Cafe'},
+  {n:7,roadName:'70 07',bike:'Honda CB500X',city:'HYDERABAD',persona:'tech',blood:'A-',dream:'T-Hub'},
+];
+
+const RIDES=[
+  {id:1,date:{dd:'22',mon:'MAR',yr:'2026'},tag:'MOUNTAIN',name:'The Ghats Pilgrimage',route:'Bengaluru → Coorg → Madikeri',distance:'480KM',duration:'2 Days',organizer:'FOUNDER · 10 01',packSize:7,startPoint:'Marathahalli Bridge, Bengaluru · 560037',startTime:'05:00 HRS',speedLimit:'80 KMPH NH · 60 KMPH GHATS',rules:['Full gear mandatory — helmet, jacket, gloves, boots','No overtaking on ghat sections','Ride in formation — max 3 wide','No alcohol 24h before ride','Breakdown: 2 riders stay, rest continue'],breaks:[{name:'Kamat Lokaruchi',location:'Bidadi · NH275',pin:'562109',km:'40KM',dur:'20 MIN',type:'food'},{name:'Mysuru Palace View',location:'Mysuru City',pin:'570001',km:'145KM',dur:'30 MIN',type:'rest'},{name:'Kushalnagar Foothills',location:'Coorg Entry',pin:'571234',km:'240KM',dur:'45 MIN',type:'mandatory'}],overnight:'The Tamara Coorg · Galibeedu · 571253',highlights:['Mandalpatti Peak','Abbey Falls','Raja\'s Seat Madikeri'],color:'var(--c-rider)'},
+  {id:2,date:{dd:'05',mon:'APR',yr:'2026'},tag:'COASTAL',name:'Coastal Thunder Run',route:'Bengaluru → Mangaluru → Goa',distance:'760KM',duration:'3 Days',organizer:'20 02',packSize:6,startPoint:'Silk Board Junction, Bengaluru · 560068',startTime:'04:30 HRS',speedLimit:'100 KMPH NH · 70 KMPH COASTAL ROADS',rules:['Full gear mandatory','Coastal fog — headlights always on','Buddy system at all times','Beach stops — bike parking secured first','Goa border — all papers ready'],breaks:[{name:'MTR Highway',location:'Nelamangala · NH75',pin:'562123',km:'35KM',dur:'25 MIN',type:'food'},{name:'Sakleshpur Viewpoint',location:'Ghats Section',pin:'573134',km:'240KM',dur:'40 MIN',type:'mandatory'},{name:'Mangaluru Pier',location:'Panambur Beach',pin:'575010',km:'355KM',dur:'60 MIN',type:'overnight'}],overnight:'Day 1: Hotel Nalapad, Mangaluru · Day 2: Palolem Beach, Goa',highlights:['Sakleshpur Ghats','Panambur Beach','Palolem Sunset','Old Goa'],color:'var(--c-tech)'},
+  {id:3,date:{dd:'26',mon:'APR',yr:'2026'},tag:'HERITAGE',name:'Deccan Dawn Patrol',route:'Bengaluru → Hampi → Badami',distance:'620KM',duration:'2 Days',organizer:'40 04',packSize:5,startPoint:'Hebbal Flyover, Bengaluru · 560024',startTime:'04:00 HRS',speedLimit:'90 KMPH NH · 60 KMPH HERITAGE ZONES',rules:['Full gear mandatory','No riding inside monument zones','Photography — designated spots only','Extreme heat: hydration mandatory every stop','Deccan dust: visor mandatory at all times'],breaks:[{name:'Kamat Highway Treat',location:'Tumkur · NH44',pin:'572101',km:'70KM',dur:'20 MIN',type:'food'},{name:'Davangere Benne Dosa',location:'Davangere City',pin:'577001',km:'260KM',dur:'45 MIN',type:'food'},{name:'Hampi Ruins Briefing',location:'Hampi · Hospete',pin:'583239',km:'345KM',dur:'90 MIN',type:'mandatory'}],overnight:'Hotel Malligi, Hospete · 583201',highlights:['Virupaksha Temple','Stone Chariot','Badami Caves','Pattadakal UNESCO'],color:'var(--g)'},
+  {id:4,date:{dd:'18',mon:'MAY',yr:'2026'},tag:'GRAND TOUR',name:'South India Grand Tour',route:'6 States · 4,200KM · 10 Days',distance:'4,200KM',duration:'10 Days',organizer:'FOUNDER · 10 01',packSize:7,startPoint:'BBL Base · Bengaluru · 560001',startTime:'05:00 HRS',speedLimit:'100 KMPH NH · 70 KMPH STATE ROADS',rules:['Full gear — no exceptions','Medical kit — each rider mandatory','Emergency contact with BBL Secretariat','State border docs ready','Daily debrief 20:00 HRS mandatory','Zero alcohol entire tour'],breaks:[{name:'Stage 1',location:'Bengaluru → Coorg',pin:'571253',km:'250KM',dur:'Overnight',type:'overnight'},{name:'Stage 2',location:'Coorg → Goa',pin:'403001',km:'450KM',dur:'Overnight',type:'overnight'},{name:'Stage 3',location:'Goa → Mumbai → Pune',pin:'411001',km:'600KM',dur:'Overnight',type:'overnight'},{name:'Final Stage',location:'Hyderabad → Chennai → Bengaluru',pin:'560001',km:'900KM',dur:'HOME',type:'overnight'}],overnight:'10 nights · BBL partner hotels · pre-booked',highlights:['6 state capitals','Western Ghats full run','Arabian Sea coastal','Eastern Ghats'],color:'var(--g)'},
+  {id:5,date:{dd:'14',mon:'JUN',yr:'2026'},tag:'SEASONAL',name:'Monsoon Ridge Run',route:'Bengaluru → Ooty → Kodaikanal',distance:'540KM',duration:'2 Days',organizer:'60 06',packSize:6,startPoint:'Electronic City Flyover · 560100',startTime:'05:30 HRS',speedLimit:'70 KMPH · 40 KMPH WET GHATS',rules:['Rain gear compulsory — waterproof only','50% throttle on wet roads','Tyre pressure check before start','Fog lights on at all times','No riding after 18:00 HRS monsoon conditions'],breaks:[{name:'Hosur Sunrise Stop',location:'Hosur · TN Border',pin:'635109',km:'45KM',dur:'15 MIN',type:'mandatory'},{name:'Krishnagiri Dam',location:'Krishnagiri',pin:'635001',km:'90KM',dur:'30 MIN',type:'fuel'},{name:'Mettupalayam Foothills',location:'Nilgiri Base',pin:'641301',km:'250KM',dur:'45 MIN',type:'food'}],overnight:'Day 1: Savoy Ooty · Day 2: Carlton Kodaikanal',highlights:['Doddabetta Peak','Kodaikanal Lake','Pillar Rocks','Ooty Gardens'],color:'var(--c-rider)'},
+];
+
+const JOBS=[
+  {id:1,cat:'DELIVERY',catColor:'var(--c-rider)',company:'Blinkit',role:'Senior Delivery Partner',location:'Bengaluru · Koramangala',remote:false,bikeReq:true,cc:100,salary:'₹25K–₹35K/mo',posted:'2 DAYS AGO',contact:'Ravi Kumar',desc:'High-demand zone. 6-8hrs/day, flexible shifts. Incentives up to ₹8K/mo extra.'},
+  {id:2,cat:'DELIVERY',catColor:'var(--c-rider)',company:'Zepto',role:'Hyperlocal Rider — Zone Lead',location:'Mumbai · Andheri West',remote:false,bikeReq:true,cc:110,salary:'₹28K–₹40K/mo',posted:'1 DAY AGO',contact:'Priya Menon',desc:'Lead 5 riders. Bike <3yr old. Performance bonus + insurance.'},
+  {id:3,cat:'DELIVERY',catColor:'var(--c-rider)',company:'Swiggy Instamart',role:'Dark Store Fleet Rider',location:'Hyderabad · Madhapur',remote:false,bikeReq:true,cc:100,salary:'₹22K–₹30K/mo',posted:'TODAY',contact:'Asha Reddy',desc:'Night shift premium +30%. Medical insurance. Joining bonus ₹5K.'},
+  {id:4,cat:'FLEET',catColor:'var(--c-tech)',company:'Porter Logistics',role:'Fleet Operations Manager',location:'Bengaluru · Whitefield',remote:false,bikeReq:false,cc:0,salary:'₹45K–₹65K/mo',posted:'3 DAYS AGO',contact:'Karan Shah',desc:'Manage 80+ bike fleet. GPS tracking, maintenance, rider onboarding.'},
+  {id:5,cat:'FLEET',catColor:'var(--c-tech)',company:'Shadowfax Technologies',role:'Dispatch Coordinator',location:'Delhi · Gurugram',remote:false,bikeReq:false,cc:0,salary:'₹35K–₹50K/mo',posted:'5 DAYS AGO',contact:'Neha Gupta',desc:'Real-time dispatch ops. Night shift available. Laptop provided.'},
+  {id:6,cat:'FLEET',catColor:'var(--c-tech)',company:'Delhivery',role:'Last Mile Hub Manager',location:'Chennai · Ambattur',remote:false,bikeReq:false,cc:0,salary:'₹50K–₹70K/mo',posted:'2 DAYS AGO',contact:'Suresh Iyer',desc:'Manage 120-rider hub. P&L ownership. Logistics ops experience required.'},
+  {id:7,cat:'BRAND',catColor:'var(--amber)',company:'Royal Enfield',role:'Rider Ambassador — South India',location:'Bengaluru · Pan South',remote:true,bikeReq:true,cc:350,salary:'₹40K–₹60K + Bike',posted:'TODAY',contact:'Vikram Nair',desc:'Own an RE, live the brand. Event rides, media shoots, dealer activations. RE provided.'},
+  {id:8,cat:'BRAND',catColor:'var(--amber)',company:'Jockey · Page Industries',role:'Corporate Ride Brand Lead',location:'Bengaluru · Remote',remote:true,bikeReq:true,cc:200,salary:'₹55K–₹75K/mo',posted:'1 DAY AGO',contact:'Ananya Krishnan',desc:'Brand at ride events. Social content creation. Bike allowance ₹15K/mo.'},
+  {id:9,cat:'BRAND',catColor:'var(--amber)',company:'Castrol India',role:'Moto Brand Activator',location:'Mumbai · Pune · Nashik',remote:false,bikeReq:true,cc:150,salary:'₹35K–₹48K/mo',posted:'4 DAYS AGO',contact:'Rohit Joshi',desc:'Ride events + mechanic shop activations. 15 days/month travel. Fuel covered.'},
+  {id:10,cat:'SALES',catColor:'var(--c-muscle)',company:'HDFC Ergo',role:'Motor Insurance Field Agent',location:'Bengaluru · All Zones',remote:false,bikeReq:true,cc:100,salary:'₹30K + Commission',posted:'TODAY',contact:'Meera Pillai',desc:'Sell motor insurance to bikers. High commission. 2-wheeler required.'},
+  {id:11,cat:'SALES',catColor:'var(--c-muscle)',company:'Tata AIG',role:'Corporate Mobility Sales Lead',location:'Hyderabad · Pune',remote:false,bikeReq:true,cc:150,salary:'₹50K–₹80K/mo',posted:'2 DAYS AGO',contact:'Anand Rao',desc:'Fleet insurance B2B sales. Vehicle required. Fuel + phone reimbursed.'},
+  {id:12,cat:'LIFESTYLE',catColor:'var(--pur)',company:'Zostel on Wheels',role:'Adventure Ride Guide',location:'Pan India · Remote',remote:true,bikeReq:true,cc:250,salary:'₹30K–₹45K + Stay',posted:'1 DAY AGO',contact:'Divya Sharma',desc:'Lead group rides on curated routes. Hostel stay covered. 12 rides/yr min.'},
+  {id:13,cat:'LIFESTYLE',catColor:'var(--pur)',company:'BikingIndia.in',role:'Ride Content Creator',location:'Bengaluru · Remote',remote:true,bikeReq:true,cc:200,salary:'₹25K–₹40K/mo',posted:'TODAY',contact:'Sameer Kapoor',desc:'Film, edit, narrate ride stories. Drone trained. Equipment provided. 50K+ reach.'},
+  {id:14,cat:'LIFESTYLE',catColor:'var(--pur)',company:'BBL × CLUBICLES',role:'Biking Community Manager',location:'Bengaluru · Hybrid',remote:true,bikeReq:true,cc:0,salary:'₹40K–₹55K/mo',posted:'TODAY',contact:'BBL FOUNDER',desc:'Run the BBL coworking-ride hybrid community. Be a rider first. Passion > experience.'},
+];
+
+const VENTURES=[
+  {name:'BBL HIGHWAY CAFÉ',nh:'NH 48',pin:'562130',location:'Nelamangala · Karnataka',status:'PLANNING',cost:'₹45,00,000',model:'F&B + Premium Seating + Gear Retail',share:'12% Revenue Share',ret:'₹5,40,000/yr per Alpha slot',slots:10,filled:3,desc:'Premium café on Bengaluru–Mumbai corridor. Riders-only zone, charging bay, tool station, BBL merchandise wall.',icon:'☕'},
+  {name:'BBL HIGHWAY CAFÉ',nh:'NH 44',pin:'532001',location:'Srikakulam · Andhra Pradesh',status:'PLANNING',cost:'₹38,00,000',model:'F&B + Fuel partnership + Gear retail',share:'10% Revenue Share',ret:'₹3,80,000/yr per Alpha slot',slots:8,filled:1,desc:'Strategic node on India\'s longest highway. Connects South–North corridor riders.',icon:'☕'},
+  {name:'BBL MOTELS',nh:'NH 275',pin:'571251',location:'Kushalnagar · Coorg',status:'FUNDED',cost:'₹1,20,00,000',model:'Room Revenue + Member Discount Model',share:'15% Revenue Share',ret:'₹18,00,000/yr per Alpha slot',slots:5,filled:5,desc:'12-room boutique motel. Secured bike garage, overnight charging, tool room, route briefing hall.',icon:'🏨'},
+  {name:'BBL SLEEP PODS',nh:'NH 66',pin:'574201',location:'Udupi · Karnataka Coast',status:'PLANNING',cost:'₹25,00,000',model:'Per-pod nightly + BBL subscription bundle',share:'8% Revenue Share',ret:'₹2,00,000/yr per Alpha slot',slots:15,filled:2,desc:'8 premium sleep pods. 4-hr or overnight slots. Solar powered. Bike lock + luggage storage included.',icon:'🛸'},
+  {name:'BBL RESTROOMS',nh:'NH 44',pin:'523001',location:'Nellore · Andhra Pradesh',status:'PLANNING',cost:'₹12,00,000',model:'Subscription + Pay-per-use + Vending',share:'6% Revenue Share',ret:'₹72,000/yr per Alpha slot',slots:20,filled:0,desc:'Premium clean restroom. Shower, locker, gear drying room. ₹30/use or BBL member free.',icon:'🚿'},
+  {name:'BBL RESTROOMS',nh:'NH 48',pin:'572101',location:'Tumkur · Karnataka',status:'LIVE',cost:'₹10,00,000',model:'Pay-per-use + FMCG vending + Partner ads',share:'6% Revenue Share',ret:'₹60,000/yr per Alpha slot',slots:20,filled:8,desc:'First operational BBL restroom node. Shower + gear wash + vending. ₹25/entry or member free.',icon:'🚿'},
+  {name:'BBL FUEL NODES',nh:'NH 75',pin:'573201',location:'Hassan · Karnataka',status:'PLANNING',cost:'₹8,00,000',model:'Commission on fuel + EV charging revenue',share:'5% Revenue Share',ret:'₹40,000/yr per Alpha slot',slots:25,filled:0,desc:'BBL-branded fuel & EV charging. Partner: Indian Oil / HPCL. Petrol + 30-min fast charge.',icon:'⚡'},
+];
+
+/* ═══ STATE ═══ */
+const fd={dlNumber:'',legalName:'',dob:'',dlState:'',phone:'',email:'',roadName:'',bikeBrand:'',bikeModel:'',pincode:'',city:'',persona:'',dreamSpace:'',bloodType:'',tier:'free'};
+let roadCheckTimer=null,pincodeTimer=null,mapsOff=false,commInterval=null,mapAnimFrame=null;
+let currentJobId=null,iamMessages=[];
+
+/* MAP DOT POSITIONS & ANIMATION */
+const mapDots=[
+  {id:'mdot-1',ringId:'mdot-1-ring',x:75,y:74,vx:.06,vy:-.04,home:{x:75,y:74},isUser:true},
+  {id:'mdot-2',x:72,y:70,vx:.08,vy:.05,home:{x:72,y:70}},
+  {id:'mdot-3',x:65,y:38,vx:-.07,vy:.06,home:{x:65,y:38}},
+  {id:'mdot-4',x:77,y:14,vx:.05,vy:.07,home:{x:77,y:14}},
+  {id:'mdot-5',x:100,y:80,vx:-.06,vy:-.05,home:{x:100,y:80}},
+  {id:'mdot-6',x:60,y:55,vx:.09,vy:-.06,home:{x:60,y:55}},
+  {id:'mdot-7',x:96,y:60,vx:-.05,vy:.08,home:{x:96,y:60}},
+];
+
+function animateMapDots(){
+  mapDots.forEach(d=>{
+    if(d.isUser&&mapsOff)return;
+    // Drift with boundary bounce around home
+    d.x+=d.vx;d.y+=d.vy;
+    const range=4;
+    if(Math.abs(d.x-d.home.x)>range)d.vx*=-1;
+    if(Math.abs(d.y-d.home.y)>range)d.vy*=-1;
+    const el=document.getElementById(d.id);
+    if(el){el.setAttribute('cx',d.x.toFixed(2));el.setAttribute('cy',d.y.toFixed(2));}
+    if(d.ringId){const re=document.getElementById(d.ringId);if(re){re.setAttribute('cx',d.x.toFixed(2));re.setAttribute('cy',d.y.toFixed(2));}}
+  });
+  setTimeout(animateMapDots,120);
+}
+
+function toggleMapsOff(){
+  mapsOff=!mapsOff;
+  const btn=document.getElementById('mapsOffBtn');
+  const ghost=document.getElementById('ghostLabel');
+  const userDot=document.getElementById('mdot-1');
+  const userRing=document.getElementById('mdot-1-ring');
+  if(mapsOff){
+    btn.classList.add('ghost-active');btn.textContent='MAPS ON';
+    ghost.classList.add('show');
+    if(userDot){userDot.style.opacity='0';}
+    if(userRing){userRing.style.opacity='0';}
+  } else {
+    btn.classList.remove('ghost-active');btn.textContent='MAPS OFF';
+    ghost.classList.remove('show');
+    if(userDot){userDot.style.opacity='1';}
+    if(userRing){userRing.style.opacity='1';}
+  }
+}
+
+/* ═══ LIVE COMMUNICATOR AUTO-MESSAGES ═══ */
+const COMM_POOL=[
+  {who:'20 02',type:'rider',text:'Roads clear on NH275. Visibility good. Ready for 22nd.'},
+  {who:'40 04',type:'muscle',text:'Delhi chapter confirmed. 4 machines, flying in for Ghats.'},
+  {who:'60 06',type:'rider',text:'RE Himalayan loaded. Pune junction at 04:45.'},
+  {who:'50 05',type:'tech',text:'Route optimized. Avoiding Tumkur bypass — detour noted on app.'},
+  {who:'70 07',type:'tech',text:'Weather check done. Light drizzle at Kushalnagar. Gear up.'},
+  {who:'30 03',type:'rider',text:'Mumbai chapter confirmed. Z900 ready. See you at start.'},
+  {who:'40 04',type:'muscle',text:'Accommodation confirmed Coorg. 3 rooms blocked for pack.'},
+  {who:'20 02',type:'rider',text:'Fuel stop Kamat Lokaruchi at 40KM. Pack confirm arrival.'},
+  {who:'FOUNDER · 10 01',type:'ch',text:'05:00 sharp. No stragglers. Formation from km zero.'},
+  {who:'50 05',type:'tech',text:'GPS tracking live. All members visible on BBL Maps.'},
+  {who:'60 06',type:'rider',text:'Pre-ride check done. Tyres, brakes, fuel. All green.'},
+  {who:'70 07',type:'tech',text:'Emergency contacts updated. Hospital coords on route shared.'},
+];
+let commIdx=0;
+
+function startLiveCommunicator(){
+  const initialMsgs=[
+    {who:'FOUNDER · 10 01',type:'ch',text:'Pack online. BBL Communicator active. All riders check in.'},
+    {who:'20 02',type:'rider',text:'20 02 · Bengaluru · Roads clear past Mysuru. ETA 06:30 →'},
+    {who:'40 04',type:'muscle',text:'40 04 · Delhi locked. Flying in for the Ghats run. Confirmed.'},
+    {who:'60 06',type:'rider',text:'60 06 · GS loaded. Pune junction. Route shared with pack.'},
+  ];
+  const body=document.getElementById('dashCommBody');
+  if(!body)return;
+  body.innerHTML='';
+  initialMsgs.forEach((m,i)=>setTimeout(()=>addCommMsg(m.who,m.type,m.text,body),i*400));
+  commInterval=setInterval(()=>{
+    const m=COMM_POOL[commIdx%COMM_POOL.length];
+    addCommMsg(m.who,m.type,m.text,body);
+    commIdx++;
+  },8000);
+}
+
+function addCommMsg(who,type,text,body){
+  if(!body)return;
+  const typing=document.createElement('div');
+  typing.className='cm';
+  typing.innerHTML=`<div class="cm-av ${type}">${initials(who)}</div><div style="display:flex;gap:3px;align-items:center;padding:4px 8px"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>`;
+  body.appendChild(typing);body.scrollTop=body.scrollHeight;
+  setTimeout(()=>{
+    typing.remove();
+    const row=document.createElement('div');row.className='cm';
+    const ts=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false});
+    row.innerHTML=`<div class="cm-av ${type}">${initials(who)}</div><div class="cm-bub ${type}"><div class="cm-who ${type}">${who} · ${ts}</div><div class="cm-text ${type}">${text}</div></div>`;
+    body.appendChild(row);body.scrollTop=body.scrollHeight;
+    // keep last 20 messages
+    while(body.children.length>20)body.removeChild(body.firstChild);
+  },Math.min(text.length*15,1200));
+}
+
+function sendDashMsg(){
+  const body=document.getElementById('dashCommBody');
+  if(!body)return;
+  const ts=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false});
+  const row=document.createElement('div');row.className='cm out';
+  row.innerHTML=`<div class="cm-av ch">♛</div><div class="cm-bub me"><div class="cm-who me">YOU · ${ts}</div><div class="cm-text me">Copy that. On the road at 05:00.</div></div>`;
+  body.appendChild(row);body.scrollTop=body.scrollHeight;
+}
+
+/* ═══ TRIAL COUNTDOWN ═══ */
+let trialSecs=86399;
+function updateTrialCountdown(){
+  const h=Math.floor(trialSecs/3600),m=Math.floor((trialSecs%3600)/60),s=trialSecs%60;
+  const el=document.getElementById('trialCountdown');
+  if(el)el.textContent=`TRIAL: ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  if(trialSecs>0)trialSecs--;
+}
+
+/* ═══ CLOCK ═══ */
+function updateTime(){
+  const t=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false});
+  const el=document.getElementById('liveTime');if(el)el.textContent=t;
+  const d=document.getElementById('dashTime');if(d)d.textContent=t;
+}
+updateTime();setInterval(updateTime,1000);setInterval(updateTrialCountdown,1000);
+
+/* ═══ NAV ═══ */
+const PANELS=['homePanel','packPanel','ridesPanel','membershipPanel','joinPanel','jobsPanel','venturesPanel'];
+function switchPanel(id,idx){
+  PANELS.forEach(p=>{const el=document.getElementById(p);if(el)el.classList.remove('active');});
+  const panel=document.getElementById(id);if(panel)panel.classList.add('active');
+  document.querySelectorAll('.bnav-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));
+  if(id==='homePanel'&&!commInterval)startLiveCommunicator();
+}
+function setNav(btn){document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function setNavIdx(idx){document.querySelectorAll('.bnav-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));}
+
+function initials(name){const parts=name.replace(/[^a-zA-Z0-9\s·]/g,'').trim().split(/[\s·]+/);if(parts.length>=2)return(parts[0][0]+(parts[1][0]||'')).toUpperCase();return name.slice(0,2).toUpperCase();}
+function getBBLName(n){return`${n*10} ${String(n).padStart(2,'0')}`;}
+
+/* ═══ LANDING → BOOT ═══ */
+function enterApp(){
+  const land=document.getElementById('landing');
+  land.style.transition='opacity .5s ease';land.style.opacity='0';
+  setTimeout(()=>{land.style.display='none';boot();},500);
+}
+async function boot(){
+  const bs=document.getElementById('bootScreen');bs.style.display='flex';
+  const fill=document.getElementById('bootFill'),status=document.getElementById('bootStatus');
+  const steps=[{t:'INITIALIZING BBL CLUB OS ...',p:15},{t:'LOADING 14 LIVE JOBS ...',p:30},{t:'LOADING MEMBER DATABASE ...',p:50},{t:'CALIBRATING RIDE SYSTEMS ...',p:68},{t:'CONNECTING LIVE MAP ...',p:82},{t:'VENTURES DATA LOADED ...',p:94},{t:'TRIAL ACTIVATED — FULL DASH UNLOCKED ✓',p:100}];
+  for(const s of steps){await delay(320);status.textContent=s.t;fill.style.width=s.p+'%';}
+  await delay(400);bs.style.transition='opacity .5s ease';bs.style.opacity='0';
+  await delay(500);bs.style.display='none';
+  document.getElementById('shell').style.display='flex';
+  initBikeDropdown();renderMembers(memberDB);renderDashPack(memberDB);updatePersonaBar(memberDB);
+  renderRides();renderJobs('ALL');renderVentures();
+  switchPanel('homePanel',0);
+  startLiveCommunicator();
+  animateMapDots();
+}
+
+/* ═══ RENDER MEMBERS ═══ */
+function renderMembers(list,newNum){
+  const ml=document.getElementById('membersList');if(!ml)return;
+  ml.innerHTML=list.map(m=>{
+    const cls=m.chair?'chairman':(m.persona||'rider');
+    const avTxt=m.chair?'♛':initials(m.roadName);
+    const bNum=`BBL-${getBBLName(m.n)}`;
+    const isNew=newNum&&m.n===newNum;
+    return`<div class="member-row ${cls}" id="mr-${m.n}" onclick="toggleMember(${m.n})">
+      ${isNew?`<div style="position:absolute;inset:-2px;border:2px solid var(--g);pointer-events:none;animation:ring-expand 1s ease-out forwards"></div>`:''}
+      <div class="mr-top">
+        <div class="m-avatar ${cls}">${avTxt}</div>
+        <div class="m-info">
+          <div style="margin-bottom:2px"><span class="m-badge ${m.chair?'chairman':m.persona}">${m.chair?'FOUNDER':'MEMBER'} · ${bNum}</span></div>
+          <div class="m-name">${m.roadName}</div>
+          <div class="m-bike">${m.bike}</div>
+        </div>
+        <div class="m-city">${m.city}</div>
+        <div class="m-chevron">›</div>
+      </div>
+      <div class="m-expand" id="mex-${m.n}">
+        <div class="m-exp-grid">
+          <div class="m-exp-field"><div class="mef-lbl">MACHINE</div><div class="mef-val">${m.bike}</div></div>
+          <div class="m-exp-field"><div class="mef-lbl">BASED AT</div><div class="mef-val">${m.city}</div></div>
+          <div class="m-exp-field"><div class="mef-lbl">BLOOD TYPE</div><div class="mef-val">${m.blood||'—'}</div></div>
+          <div class="m-exp-field"><div class="mef-lbl">DREAM SPACE</div><div class="mef-val">${m.dream||'—'}</div></div>
+        </div>
+        <div class="m-exp-persona ${m.chair?'chairman':m.persona}">
+          <div class="m-exp-icon">${m.chair?'♛':(PERSONA_DATA[m.persona]?.icon||'🏍️')}</div>
+          <div><div class="m-exp-type ${m.chair?'chairman':m.persona}">${m.chair?'FOUNDER · CHAIRMAN':PERSONA_DATA[m.persona]?.label||'RIDER'}</div><div class="m-exp-desc">${m.chair?'BHRATHA BIKING LIMITED · BENGALURU':(PERSONA_DATA[m.persona]?.tagline||'')}</div></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  const cnt=String(list.length).padStart(3,'0');
+  const dmc=document.getElementById('dashMemberCount');if(dmc)dmc.textContent=cnt;
+  const lc=document.getElementById('landCount');if(lc)lc.textContent=cnt;
+}
+function toggleMember(n){const row=document.getElementById('mr-'+n);if(row)row.classList.toggle('expanded');}
+
+function renderDashPack(list){
+  const el=document.getElementById('dashPackList');if(!el)return;
+  el.innerHTML=list.map((m,i)=>{
+    const avCls=m.chair?'ch':(m.persona||'rider');
+    const avTxt=m.chair?'♛':initials(m.roadName);
+    const online=i<4;
+    const isGhost=mapsOff&&i===0;
+    return`<div class="mi"><div class="mi-av ${avCls}">${avTxt}</div><div class="mi-info"><div class="mi-name">${m.roadName}</div><div class="mi-sub">${m.chair?'FOUNDER':(m.persona||'RIDER').toUpperCase()} · BBL-${getBBLName(m.n)}</div></div><div class="mi-status ${isGhost?'ghost':online?'on':'off'}"></div></div>`;
+  }).join('');
+}
+
+function updatePersonaBar(list){
+  const c={rider:0,muscle:0,tech:0};
+  list.forEach(m=>{if(m.persona&&c[m.persona]!==undefined)c[m.persona]++;});
+  const t=Math.max(list.length,1);
+  const rp=Math.round(c.rider/t*100),mp=Math.round(c.muscle/t*100),tp=100-rp-mp;
+  ['rider','muscle','tech'].forEach((k,i)=>{const el=document.getElementById('pb-'+k);if(el)el.style.width=[rp,mp,tp][i]+'%';});
+  const ll=[['pb-rl',`${rp}% R`],['pb-ml',`${mp}% M`],['pb-tl',`${tp}% T`]];
+  ll.forEach(([id,txt])=>{const el=document.getElementById(id);if(el)el.textContent=txt;});
+}
+
+/* ═══ RENDER RIDES ═══ */
+function renderRides(){
+  const container=document.getElementById('ridesContainer');if(!container)return;
+  container.innerHTML='';
+  RIDES.forEach(r=>{
+    const card=document.createElement('div');card.className='ride-card';card.id=`rc-${r.id}`;
+    card.innerHTML=`<div class="rc-date"><div class="rc-dd">${r.date.dd}</div><div class="rc-mon">${r.date.mon}</div><div class="rc-yr">${r.date.yr}</div></div><div><div class="rc-tag">${r.tag}</div><div class="rc-name">${r.name}</div><div class="rc-route">${r.route} · ${r.distance} · ${r.duration}</div></div><div class="rc-arrow">›</div>`;
+    card.onclick=()=>toggleRideInfo(r.id);
+    container.appendChild(card);
+    const info=document.createElement('div');info.className='ride-infographic';info.id=`ri-${r.id}`;
+    info.innerHTML=buildRideInfoHTML(r);
+    container.appendChild(info);
+  });
+}
+
+function toggleRideInfo(id){
+  const card=document.getElementById(`rc-${id}`);
+  const info=document.getElementById(`ri-${id}`);
+  const isOpen=info.classList.contains('show');
+  // close all
+  document.querySelectorAll('.ride-infographic').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('.ride-card').forEach(el=>el.classList.remove('expanded'));
+  if(!isOpen){info.classList.add('show');card.classList.add('expanded');}
+}
+
+function buildRideInfoHTML(r){
+  const typeIcon={fuel:'⛽',food:'🍛',rest:'💤',mandatory:'⚠️',overnight:'🌙'};
+  const stopsHTML=r.breaks.map(b=>`
+    <div class="rt-stop">
+      <div class="rt-node"><div class="rt-dot ${b.type}"></div><div class="rt-line"></div></div>
+      <div class="rt-content">
+        <div class="rt-km">${b.km} FROM START · PIN ${b.pin}</div>
+        <div class="rt-name">${typeIcon[b.type]||'●'} ${b.name}</div>
+        <div class="rt-loc">${b.location}</div>
+        <div class="rt-badges">
+          <span class="rt-badge ${b.type}">${b.type.toUpperCase()}</span>
+          <span class="rt-badge duration">⏱ ${b.dur}</span>
+        </div>
+      </div>
+    </div>`).join('');
+
+  const rulesHTML=r.rules.map(rule=>`<div class="ri-rule"><span class="ri-rule-icon">◆</span>${rule}</div>`).join('');
+  const hlHTML=r.highlights.map(h=>`<div class="ri-hl">📍 ${h}</div>`).join('');
+
+  return`
+    <div class="ri-hero">
+      <div class="ri-stat"><div class="ri-stat-val" style="color:${r.color}">${r.distance}</div><div class="ri-stat-lbl">TOTAL KM</div></div>
+      <div class="ri-stat"><div class="ri-stat-val" style="color:var(--g)">${r.duration}</div><div class="ri-stat-lbl">DURATION</div></div>
+      <div class="ri-stat"><div class="ri-stat-val" style="color:rgba(255,255,255,.8)">${r.packSize}</div><div class="ri-stat-lbl">RIDERS</div></div>
+    </div>
+    <div class="ri-section">
+      <div class="ri-sec-hdr">START POINT</div>
+      <div class="ri-start-block">
+        <div class="ri-start-icon">🚦</div>
+        <div><div class="ri-start-name">${r.startPoint}</div><div class="ri-start-sub">ROLL TIME: ${r.startTime} · ORGANIZER: ${r.organizer}</div></div>
+      </div>
+      <div class="speed-badge"><span class="sb-icon">🚫</span><div><div class="sb-text">${r.speedLimit}</div><div class="sb-sub">ENFORCED BY PACK — VIOLATIONS MEAN EXCLUSION</div></div></div>
+    </div>
+    <div class="ri-section">
+      <div class="ri-sec-hdr">ROUTE TIMELINE</div>
+      <div class="ri-timeline">${stopsHTML}</div>
+    </div>
+    <div class="ri-section">
+      <div class="ri-sec-hdr">MANDATORY RULES</div>
+      <div class="ri-rules-list">${rulesHTML}</div>
+    </div>
+    <div class="ri-section">
+      <div class="ri-sec-hdr">OVERNIGHT</div>
+      <div class="ri-overnight-block"><span style="font-size:1.2rem">🏨</span><div style="font-family:var(--f-b);font-size:.9rem;color:rgba(255,255,255,.7)">${r.overnight}</div></div>
+    </div>
+    <div class="ri-section" style="border-bottom:none">
+      <div class="ri-sec-hdr">RIDE HIGHLIGHTS</div>
+      <div class="ri-highlights">${hlHTML}</div>
+    </div>`;
+}
+
+/* ═══ RENDER JOBS ═══ */
+let activeJobFilter='ALL';
+function filterJobs(cat,btn){
+  activeJobFilter=cat;
+  document.querySelectorAll('.jf-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderJobs(cat);
+}
+
+function renderJobs(cat){
+  const list=document.getElementById('jobsList');if(!list)return;
+  const filtered=cat==='ALL'?JOBS:JOBS.filter(j=>j.cat===cat);
+  const catColorMap={DELIVERY:'var(--c-rider)',FLEET:'var(--c-tech)',BRAND:'var(--amber)',SALES:'var(--c-muscle)',LIFESTYLE:'var(--pur)'};
+  const catLabelMap={DELIVERY:'DELIVERY',FLEET:'FLEET OPS',BRAND:'AMBASSADOR',SALES:'FIELD SALES',LIFESTYLE:'LIFESTYLE'};
+  list.innerHTML=filtered.map(j=>`
+    <div class="job-card">
+      <div class="jc-top">
+        <div style="flex:1">
+          <div class="jc-company">${j.company}</div>
+          <div class="jc-role">${j.role}</div>
+        </div>
+        <div class="jc-cat-badge" style="color:${catColorMap[j.cat]||'var(--g)'};border-color:${catColorMap[j.cat]||'var(--g)'}44;background:${catColorMap[j.cat]||'var(--g)'}11">${catLabelMap[j.cat]||j.cat}</div>
+      </div>
+      <div class="jc-meta">
+        <span class="jc-tag">📍 ${j.location}</span>
+        ${j.remote?'<span class="jc-tag remote">✓ REMOTE OK</span>':''}
+        ${j.bikeReq?`<span class="jc-tag bike">🏍 ${j.cc?j.cc+'CC+ REQ':'BIKE REQ'}</span>`:'<span class="jc-tag">NO BIKE REQ</span>'}
+        <span class="jc-tag">🕐 ${j.posted}</span>
+      </div>
+      <div class="jc-desc">${j.desc}</div>
+      <div class="jc-bottom">
+        <div class="jc-salary">${j.salary}</div>
+        <button class="jc-apply-btn" onclick="openInapp(${j.id})">MESSAGE →</button>
+      </div>
+    </div>`).join('');
+}
+
+/* ═══ IN-APP MESSAGE ═══ */
+function openInapp(jobId){
+  const j=JOBS.find(x=>x.id===jobId);if(!j)return;
+  currentJobId=jobId;
+  iamMessages=[];
+  document.getElementById('iamCompany').textContent=j.company;
+  document.getElementById('iamRole').textContent=j.role;
+  const chat=document.getElementById('iamChat');
+  chat.innerHTML='';
+  // Auto recruiter message
+  const intro=`Hi! Thanks for your interest in the ${j.role} role at ${j.company}. Can you tell us about your riding experience and availability?`;
+  addIamMsg('recruiter',j.contact,intro);
+  document.getElementById('iamInput').value=`Hi ${j.contact}, I saw your listing on BBL Jobs. I'm a verified BBL member (${j.bikeReq?'own a '+j.cc+'CC+ bike':''}) interested in the ${j.role} role. When can we connect?`;
+  document.getElementById('inappModal').style.display='flex';
+}
+
+function addIamMsg(side,sender,text){
+  const chat=document.getElementById('iamChat');
+  const div=document.createElement('div');
+  div.className=`iam-msg ${side}`;
+  div.innerHTML=`<div class="iam-msg-lbl">${sender.toUpperCase()}</div>${text}`;
+  chat.appendChild(div);chat.scrollTop=chat.scrollHeight;
+}
+
+async function sendIamMsg(){
+  const input=document.getElementById('iamInput');
+  const text=input.value.trim();if(!text)return;
+  const j=JOBS.find(x=>x.id===currentJobId);
+  addIamMsg('applicant','YOU',text);
+  input.value='';
+  await delay(1200);
+  const replies=[
+    `Great! Please share your BBL member number and we'll schedule a call. What's your availability this week?`,
+    `Perfect. We typically start the process with a 15-min intro call. Works for you?`,
+    `Excellent background. We'll send you a formal application link shortly. Check your BBL profile.`
+  ];
+  addIamMsg('recruiter',j?j.contact:'Recruiter',replies[Math.floor(Math.random()*replies.length)]);
+}
+
+function closeInapp(){document.getElementById('inappModal').style.display='none';}
+
+/* ═══ POST JOB MODAL ═══ */
+function openPostJob(){
+  // Quick emulated flow via paywall
+  openPayModal('post_job');
+}
+
+/* ═══ RENDER VENTURES ═══ */
+function renderVentures(){
+  const list=document.getElementById('venturesList');if(!list)return;
+  const statusCls={PLANNING:'planning',FUNDED:'funded',LIVE:'live'};
+  list.innerHTML=VENTURES.map(v=>{
+    const pct=Math.round((v.filled/v.slots)*100);
+    return`<div class="venture-card">
+      <div class="vc-top">
+        <div class="vc-icon">${v.icon}</div>
+        <div class="vc-title-block">
+          <div class="vc-name">${v.name}</div>
+          <div class="vc-nh">${v.nh} · PIN ${v.pin}</div>
+          <div class="vc-location">📍 ${v.location}</div>
+        </div>
+        <div class="vc-status ${statusCls[v.status]||'planning'}">${v.status}</div>
+      </div>
+      <div class="vc-desc">${v.desc}</div>
+      <div class="vc-financials">
+        <div class="vc-fin"><div class="vcf-lbl">PROJECT COST</div><div class="vcf-val">${v.cost}</div></div>
+        <div class="vc-fin"><div class="vcf-lbl">ALPHA SHARE</div><div class="vcf-val gold">${v.share}</div></div>
+        <div class="vc-fin"><div class="vcf-lbl">YOUR RETURN/YR</div><div class="vcf-val green">${v.ret}</div></div>
+        <div class="vc-fin"><div class="vcf-lbl">REVENUE MODEL</div><div class="vcf-val" style="font-size:.75rem;font-family:var(--f-o);letter-spacing:0;line-height:1.4">${v.model}</div></div>
+      </div>
+      <div class="vc-slots-bar">
+        <div class="vsb-lbl"><span>ALPHA SLOTS FILLED</span><span>${v.filled}/${v.slots}</span></div>
+        <div class="vsb-track"><div class="vsb-fill" style="width:${pct}%"></div></div>
+      </div>
+      <button class="vc-express-btn" onclick="openPayModal('alpha')">♛ EXPRESS INTEREST — ALPHA ₹1,00,001 →</button>
+    </div>`;
+  }).join('');
+}
+
+/* ═══ PAY MODAL ═══ */
+let payContext='join';
+function openPayModal(ctx){
+  payContext=ctx||'join';
+  document.getElementById('payModal').style.display='flex';
+}
+function closePayModal(){document.getElementById('payModal').style.display='none';}
+
+function selectPayMethod(method){
+  document.querySelectorAll('.pay-method-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('pm-'+method).classList.add('selected');
+  document.getElementById('upiInputWrap').classList.toggle('show',method==='upi');
+}
+
+async function processPayment(){
+  closePayModal();
+  if(payContext==='alpha'){
+    alert('♛ ALPHA INTEREST NOTED · Founder will contact within 24hrs · BBL VENTURES');
+    return;
+  }
+  if(payContext==='post_job'){
+    await runPostJobFlow();
+    return;
+  }
+  // Switch to join step 10 payment
+  switchPanel('joinPanel',4);setNavIdx(4);
+  goToStep(10);
+  document.getElementById('step10-confirm').style.display='none';
+  document.getElementById('paymentArea').style.display='block';
+  document.getElementById('payAreaTitle').textContent='PROCESSING ₹101';
+  await runPayFlow();
+}
+
+async function runPostJobFlow(){
+  // Navigate to jobs and show success
+  switchPanel('jobsPanel',5);setNavIdx(5);
+  await delay(600);
+  const list=document.getElementById('jobsList');
+  const banner=document.createElement('div');
+  banner.style.cssText='background:rgba(57,255,20,.06);border:1px solid rgba(57,255,20,.3);padding:12px 14px;margin-bottom:10px;font-family:var(--f-o);font-size:.52rem;letter-spacing:2px;color:var(--c-rider);animation:slide-up .3s ease';
+  banner.textContent='✓ PAYMENT RECEIVED · ₹101 · YOUR JOB WILL GO LIVE WITHIN 2 HOURS · CHECK EMAIL';
+  list.insertBefore(banner,list.firstChild);
+  setTimeout(()=>banner.remove(),5000);
+}
+
+/* ═══ JOIN WIZARD ═══ */
+const STEP_NAMES=['DRIVING LICENCE','PHONE · OTP','EMAIL ADDRESS','ROAD NAME','YOUR MACHINE','BASE LOCATION','PERSONA','DREAM SPACE','BLOOD TYPE','CONFIRM + PAY'];
+function goToStep(n){
+  document.querySelectorAll('.join-step').forEach(el=>el.classList.remove('active'));
+  document.getElementById('step'+n).classList.add('active');
+  document.getElementById('wizProg').style.width=((n/10)*100)+'%';
+  document.getElementById('wizLabel').textContent='STEP '+n+' OF 10 · '+STEP_NAMES[n-1];
+  document.getElementById('joinPanel').scrollTop=0;
+  if(n===10){
+    const newN=memberDB.length+1;const bblName=getBBLName(newN);
+    document.getElementById('confirmNum').textContent='BBL-'+bblName;
+    document.getElementById('confirmName').textContent=(fd.roadName||fd.legalName||'RIDER').toUpperCase()+' · '+(fd.bikeBrand||'—');
+    document.getElementById('step10-confirm').style.display='block';
+    document.getElementById('paymentArea').style.display='none';
+  }
+}
+
+function selectTier(t,el){
+  fd.tier=t;
+  document.querySelectorAll('.ts-card').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  const btn=document.getElementById('finalJoinBtn');
+  btn.textContent=t==='pack'?'PAY ₹101 & JOIN →':'CLAIM FREE PROFILE →';
+}
+
+async function verifyDL(){
+  const val=document.getElementById('dlInput').value.toUpperCase().trim();
+  const errEl=document.getElementById('dlErr'),resEl=document.getElementById('dlResult');
+  errEl.classList.remove('show');resEl.classList.remove('show');
+  if(val.length<8){errEl.classList.add('show');return;}
+  const btn=document.querySelector('#step1 .btn-action');btn.textContent='⟳ VERIFYING...';btn.disabled=true;
+  await delay(1500);
+  let data=DL_DB[val];
+  if(!data){const sc=val.slice(0,2);data={name:'Verified Rider',dob:'01 Jan 1990',state:STATE_MAP[sc]||'India'};}
+  fd.dlNumber=val;fd.legalName=data.name;fd.dob=data.dob;fd.dlState=data.state;
+  resEl.textContent='✓ DL VERIFIED · '+data.name.toUpperCase()+' · '+data.dob+' · '+data.state;
+  resEl.classList.add('show');
+  document.getElementById('dlNext').disabled=false;
+  btn.textContent='✓ VERIFIED';btn.style.background='rgba(57,255,20,.12)';btn.style.color='var(--grn)';btn.style.border='1px solid rgba(57,255,20,.3)';
+}
+
+async function sendOTP(){
+  const phone=document.getElementById('phoneInput').value.trim();
+  if(phone.length<10){document.getElementById('phoneInput').classList.add('err');setTimeout(()=>document.getElementById('phoneInput').classList.remove('err'),600);return;}
+  fd.phone=phone;
+  const btn=document.getElementById('sendOtpBtn');btn.textContent='⟳ SENDING...';btn.disabled=true;
+  await delay(1300);btn.textContent='✓ OTP SENT';btn.style.background='rgba(57,255,20,.08)';btn.style.color='var(--grn)';
+  document.getElementById('otpSection').style.display='block';
+  document.getElementById('o1').focus();
+}
+
+function otpAdvance(el,nextId){if(el.value&&nextId)document.getElementById(nextId).focus();checkOTPFull();}
+function otpBack(e,el,prevId){if(e.key==='Backspace'&&!el.value&&prevId)document.getElementById(prevId).focus();}
+function checkOTPFull(){const code=['o1','o2','o3','o4','o5','o6'].map(id=>document.getElementById(id).value).join('');if(code.length===6)setTimeout(()=>verifyOTP(),100);}
+async function verifyOTP(){
+  const code=['o1','o2','o3','o4','o5','o6'].map(id=>document.getElementById(id).value).join('');
+  if(code==='111111'){
+    document.getElementById('otpErr').classList.remove('show');fd.phone=document.getElementById('phoneInput').value;
+    document.getElementById('otpNext').disabled=false;document.getElementById('otpNext').click();
+  } else {
+    document.getElementById('otpErr').classList.add('show');
+    ['o1','o2','o3','o4','o5','o6'].forEach(id=>{const el=document.getElementById(id);el.classList.add('err');el.value='';setTimeout(()=>el.classList.remove('err'),600);});
+    document.getElementById('o1').focus();
+  }
+}
+
+function submitEmail(){
+  const val=document.getElementById('emailInput').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)){document.getElementById('emailErr').classList.add('show');return;}
+  document.getElementById('emailErr').classList.remove('show');fd.email=val;goToStep(4);
+  document.getElementById('legalNameDisp').value=fd.legalName;
+}
+
+let roadCheckTimer2=null;
+function checkRoadNameAvail(){
+  const val=document.getElementById('roadNameInput').value.toUpperCase().trim();
+  const ok=document.getElementById('rnOk'),no=document.getElementById('rnNo'),chk=document.getElementById('rnChecking'),nxt=document.getElementById('rnNext');
+  ok.style.display='none';no.style.display='none';chk.style.display='none';nxt.disabled=true;
+  if(val.length<3)return;
+  clearTimeout(roadCheckTimer2);chk.style.display='inline';
+  roadCheckTimer2=setTimeout(async()=>{
+    await delay(700);chk.style.display='none';
+    const taken=TAKEN.includes(val)||memberDB.some(m=>m.roadName.toUpperCase().includes(val));
+    if(taken){no.style.display='inline';}else{ok.style.display='inline';fd.roadName=val;nxt.disabled=false;}
+  },400);
+}
+
+function initBikeDropdown(){
+  const sel=document.getElementById('bikeBrand');
+  Object.keys(BIKES).forEach(brand=>{const o=document.createElement('option');o.value=brand;o.textContent=brand;sel.appendChild(o);});
+}
+function populateModels(){
+  const brand=document.getElementById('bikeBrand').value;
+  const ms=document.getElementById('bikeModel');
+  ms.innerHTML='<option value="" disabled selected>Select model</option>';
+  if(BIKES[brand])BIKES[brand].forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m;ms.appendChild(o);});
+  ms.disabled=false;fd.bikeBrand=brand;
+  document.getElementById('bikeNext').disabled=false;
+  ms.onchange=()=>{fd.bikeModel=ms.value;};
+}
+function submitBike(){fd.bikeBrand=document.getElementById('bikeBrand').value;fd.bikeModel=document.getElementById('bikeModel').value||'';if(!fd.bikeBrand)return;goToStep(6);}
+
+let pincodeTimer2=null;
+function lookupPincode(){
+  const val=document.getElementById('pincodeInput').value.trim();
+  const resEl=document.getElementById('pincodeResult'),manWrap=document.getElementById('cityManualWrap'),nxt=document.getElementById('pincodeNext');
+  resEl.classList.remove('show');nxt.disabled=true;manWrap.style.display='none';
+  if(val.length!==6)return;
+  clearTimeout(pincodeTimer2);
+  pincodeTimer2=setTimeout(async()=>{
+    resEl.textContent='⟳ LOCATING...';resEl.classList.add('show');resEl.style.color='rgba(255,212,64,.6)';
+    await delay(900);
+    const city=PINCODE_DB[val];
+    if(city){fd.pincode=val;fd.city=city;resEl.textContent='✓ '+city.toUpperCase();resEl.style.color='var(--grn)';nxt.disabled=false;}
+    else{resEl.textContent='Pincode not in DB — enter city manually';resEl.style.color='var(--red)';manWrap.style.display='block';nxt.disabled=false;}
+  },600);
+}
+function submitPincode(){
+  if(!fd.city&&document.getElementById('cityManual').value.trim())fd.city=document.getElementById('cityManual').value.trim();
+  if(!fd.city)return;goToStep(7);
+}
+
+function selectPersona(type,el){
+  document.querySelectorAll('.persona-tile').forEach(t=>t.className='persona-tile');
+  el.classList.add('sel-'+type);
+  fd.persona=type;
+  document.getElementById('personaNext').disabled=false;
+  const p=PERSONA_DATA[type];
+  const prev=document.getElementById('personaPreview');prev.style.display='block';
+  prev.style.borderColor=p.color;
+  const colorRgb={rider:'57,255,20',muscle:'255,59,59',tech:'0,191,255'}[type];
+  prev.style.background=`rgba(${colorRgb},.06)`;
+  document.getElementById('pp-icon').textContent=p.icon;
+  const ppn=document.getElementById('pp-name');ppn.textContent=p.label;ppn.style.color=p.color;
+  document.getElementById('pp-tagline').textContent=p.tagline;
+}
+
+function submitDream(){const val=document.getElementById('dreamInput').value.trim();if(!val)return;fd.dreamSpace=val;goToStep(9);}
+function submitBlood(){const val=document.getElementById('bloodInput').value;if(!val)return;fd.bloodType=val;goToStep(10);}
+
+async function startJoinFlow(){
+  document.getElementById('step10-confirm').style.display='none';
+  document.getElementById('paymentArea').style.display='block';
+  if(fd.tier==='pack'){
+    document.getElementById('payAreaTitle').textContent='PROCESSING ₹101';
+    await runPayFlow();
+  } else {
+    document.getElementById('payAreaTitle').textContent='ACTIVATING FREE PROFILE';
+    await runFreeFlow();
+  }
+}
+
+async function runPayFlow(){
+  const newN=memberDB.length+1;const bblName=getBBLName(newN);
+  const log=document.getElementById('payLog'),fill=document.getElementById('payFill');
+  const steps=[
+    {t:'[INIT]  Connecting to BBL payment gateway...',p:10},
+    {t:'[UPI]   Processing ₹101 payment...',p:25},
+    {t:'[AUTH]  Transaction authenticated...',p:40},
+    {t:'[DL]    DL verified · '+fd.legalName.toUpperCase(),p:55},
+    {t:'[ID]    Assigning BBL-'+bblName+'...',p:70},
+    {t:'[CARD]  Minting PACK MEMBER card...',p:85},
+    {t:'[✓]     ₹101 PAID · PACK MEMBER ACTIVE · BBL-'+bblName,p:100},
+  ];
+  for(let i=0;i<steps.length;i++){
+    await delay(650);const done=i===steps.length-1;
+    log.innerHTML+=`<div class="log-line${done?' log-done':''}">${steps[i].t}</div>`;
+    fill.style.width=steps[i].p+'%';log.scrollTop=log.scrollHeight;
+  }
+  await completJoin(newN);
+}
+
+async function runFreeFlow(){
+  const newN=memberDB.length+1;const bblName=getBBLName(newN);
+  const log=document.getElementById('payLog'),fill=document.getElementById('payFill');
+  const steps=[
+    {t:'[INIT]  Connecting to BBL Secretariat...',p:15},
+    {t:'[DL]    DL verified · '+fd.legalName.toUpperCase(),p:30},
+    {t:'[AUTH]  Phone confirmed...',p:50},
+    {t:'[ID]    Assigning BBL-'+bblName+'...',p:70},
+    {t:'[CARD]  Generating free member card...',p:88},
+    {t:'[✓]     FREE PROFILE ACTIVE · BBL-'+bblName,p:100},
+  ];
+  for(let i=0;i<steps.length;i++){
+    await delay(600);const done=i===steps.length-1;
+    log.innerHTML+=`<div class="log-line${done?' log-done':''}">${steps[i].t}</div>`;
+    fill.style.width=steps[i].p+'%';log.scrollTop=log.scrollHeight;
+  }
+  await completJoin(newN);
+}
+
+async function completJoin(newN){
+  await goldBiscuit(fd.roadName||fd.legalName,fd.bikeBrand+(fd.bikeModel?' '+fd.bikeModel:''),fd.city,newN);
+  memberDB.push({n:newN,roadName:getBBLName(newN),bike:fd.bikeBrand+(fd.bikeModel?' '+fd.bikeModel:''),city:(fd.city.split(',')[0]||fd.city).toUpperCase(),persona:fd.persona||'rider',blood:fd.bloodType,dream:fd.dreamSpace});
+  renderMembers(memberDB,newN);renderDashPack(memberDB);updatePersonaBar(memberDB);
+  fd.memberNum=newN;
+  revealMemberCard(newN);
+}
+
+function revealMemberCard(newN){
+  const bblName=getBBLName(newN);const p=PERSONA_DATA[fd.persona||'rider'];
+  const bikeDisplay=(fd.bikeBrand+(fd.bikeModel?' '+fd.bikeModel:'')).trim()||'Motorcycle';
+  const cityDisplay=(fd.city.split(',')[0]||fd.city)||'India';
+  let isFlipped=false;
+  const waMsg=encodeURIComponent(`♛ BBL MEMBERSHIP\n\nMember : BBL-${bblName}\nName   : ${fd.legalName}\nBike   : ${bikeDisplay}\nCity   : ${fd.city}\nPersona: ${p.label}\n\nWould like to connect with Founder 10 01.`);
+  const waLink=`https://wa.me/916292306090?text=${waMsg}`;
+  document.getElementById('cardReveal').innerHTML=`
+    <div class="mc-wrap">
+      <div class="mc-card" id="mc-card-el" style="border-color:${p.color};box-shadow:0 0 30px ${p.color}44">
+        <div class="mc-header">
+          <div class="mc-persona-icon">${p.icon}</div>
+          <div class="mc-center">
+            <div class="mc-road-name" id="mc-rn" style="color:${p.color}">${getBBLName(newN)}</div>
+            <div class="mc-road-sub" id="mc-rn-sub">tap · reveal legal identity</div>
+          </div>
+          <div class="mc-right"><div class="mc-bbl" style="color:${p.color}">BBL</div><div class="mc-blood">${fd.bloodType||'??'}</div></div>
+        </div>
+        <div class="mc-body">
+          <div class="mc-field"><div class="mc-fl">MACHINE</div><div class="mc-fv">${bikeDisplay}</div></div>
+          <div class="mc-field"><div class="mc-fl">BASED AT</div><div class="mc-fv">${cityDisplay}</div></div>
+          <div class="mc-field"><div class="mc-fl">PERSONA</div><div class="mc-fv" style="color:${p.color}">${p.label}</div></div>
+        </div>
+        <div class="mc-footer">
+          <div class="mc-tier-num" style="color:${p.color}">${fd.tier==='pack'?'PACK MEMBER':'FREE RIDER'} · BBL-${bblName}</div>
+          <div class="mc-tagline">DRIVEN · DISCIPLINED · DESTINED</div>
+        </div>
+      </div>
+      <div class="mc-tap-hint">⟳ TAP CARD TO TOGGLE IDENTITY</div>
+    </div>
+    <a style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:13px;text-decoration:none;font-family:var(--f-d);font-size:1.1rem;letter-spacing:3px;color:#050500" class="gold-foil-bg" href="${waLink}" target="_blank" rel="noopener">♛ CONNECT WITH FOUNDER 10 01</a>`;
+  document.getElementById('mc-card-el').addEventListener('click',()=>{
+    isFlipped=!isFlipped;
+    const rn=document.getElementById('mc-rn'),sub=document.getElementById('mc-rn-sub');
+    if(isFlipped){rn.textContent=fd.legalName.toUpperCase();rn.style.color='#F5F0E0';sub.textContent='BBL-'+bblName+' · '+fd.dlState;}
+    else{rn.textContent=getBBLName(newN);rn.style.color=p.color;sub.textContent='tap · reveal legal identity';}
+  });
+}
+
+/* ═══ GOLD STAMP ═══ */
+async function goldBiscuit(name,bike,city,newN){
+  const bblName=getBBLName(newN);
+  const flash=document.getElementById('goldFlash'),overlay=document.getElementById('stampOverlay');
+  document.getElementById('scNum').textContent='BBL-'+bblName;
+  document.getElementById('scName').textContent=bblName;
+  document.getElementById('scBike').textContent=bike+' · '+(city.split(',')[0]||city);
+  flash.classList.add('active');await delay(130);flash.classList.remove('active');await delay(60);flash.classList.add('active');await delay(100);flash.classList.remove('active');
+  overlay.classList.remove('fly-away');overlay.classList.add('active');
+  try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const osc=ctx.createOscillator();const g=ctx.createGain();osc.connect(g);g.connect(ctx.destination);osc.frequency.value=880;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.8);osc.start();osc.stop(ctx.currentTime+.8);}catch(e){}
+  await delay(1600);overlay.classList.add('fly-away');await delay(720);overlay.classList.remove('active','fly-away');
+}
+
+function delay(ms){return new Promise(r=>setTimeout(r,ms));}
+window.addEventListener('load',()=>{updateTime();});
+</script>
+</body>
+</html>
